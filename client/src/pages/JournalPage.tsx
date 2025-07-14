@@ -1,0 +1,167 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+import { useJournal } from "@/hooks/useJournal";
+import { format } from "date-fns";
+
+const journalPrompts = [
+  {
+    title: "Three things I'm grateful for today...",
+    description: "Gratitude practice"
+  },
+  {
+    title: "What's stressing me out right now...",
+    description: "Stress release"
+  },
+  {
+    title: "My biggest win this week was...",
+    description: "Celebration"
+  },
+  {
+    title: "I'm feeling confused about...",
+    description: "Processing emotions"
+  }
+];
+
+const JournalPage = () => {
+  const [entry, setEntry] = useState("");
+  const [title, setTitle] = useState("");
+  const { journalEntries, saveJournalEntry } = useJournal();
+
+  const handleSave = () => {
+    if (entry.trim()) {
+      saveJournalEntry.mutate({
+        title: title.trim() || undefined,
+        content: entry.trim(),
+      });
+      setEntry("");
+      setTitle("");
+    }
+  };
+
+  const wordCount = entry.trim().split(/\s+/).filter(word => word.length > 0).length;
+
+  const usePrompt = (prompt: string) => {
+    setEntry(prev => prev + (prev ? "\n\n" : "") + prompt + "\n");
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 py-12 relative">
+      {/* Floating decorative elements */}
+      <div className="absolute top-16 left-8 w-10 h-10 bg-mint/40 rounded-full animate-float"></div>
+      <div className="absolute top-40 right-12 w-14 h-14 bg-pink-soft/35 rounded-full animate-float" style={{animationDelay: '1s'}}></div>
+      <div className="absolute bottom-32 left-16 w-12 h-12 bg-lavender/45 rounded-full animate-float" style={{animationDelay: '2s'}}></div>
+      <div className="absolute top-80 right-8 w-8 h-8 bg-sage/40 rounded-full animate-float" style={{animationDelay: '0.5s'}}></div>
+      <div className="absolute bottom-16 right-24 w-16 h-16 bg-sky-custom/30 rounded-full animate-float" style={{animationDelay: '1.5s'}}></div>
+      <div className="text-center mb-12">
+        <h1 className="text-3xl md:text-4xl font-bold text-soft-charcoal mb-4">Brain Dump Journal</h1>
+        <p className="text-lg text-soft-charcoal/80">Get it all out. This is your judgment-free zone to clear your head.</p>
+      </div>
+
+      {/* Writing Area */}
+      <Card className="bg-warm-white rounded-3xl shadow-sm border border-sage/10 mb-8">
+        <CardContent className="p-6">
+          <div className="border-b border-sage/10 pb-4 mb-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-soft-charcoal">Today's Entry</h2>
+              <div className="text-sm text-soft-charcoal/60">{format(new Date(), "MMMM d, yyyy")}</div>
+            </div>
+          </div>
+          
+          <div className="space-y-4">
+            <input
+              type="text"
+              placeholder="Entry title (optional)"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full p-3 border border-sage/20 rounded-2xl focus:outline-none focus:border-sage transition-colors text-soft-charcoal"
+            />
+            
+            <Textarea
+              placeholder="What's on your mind? Don't worry about grammar, structure, or making sense. Just let it flow..."
+              value={entry}
+              onChange={(e) => setEntry(e.target.value)}
+              className="w-full h-80 p-4 border border-sage/20 rounded-2xl resize-none focus:outline-none focus:border-sage transition-colors text-soft-charcoal"
+            />
+            
+            <div className="flex justify-between items-center">
+              <div className="text-sm text-soft-charcoal/60">Word count: {wordCount}</div>
+              <Button 
+                onClick={handleSave}
+                disabled={!entry.trim() || saveJournalEntry.isPending}
+                className="bg-gradient-to-r from-sage to-sage-dark text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition-all duration-200"
+              >
+                {saveJournalEntry.isPending ? "Saving..." : "Save Entry"}
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Journal Prompts */}
+      <Card className="bg-gradient-to-r from-pink-soft/10 to-lavender/10 rounded-3xl border border-pink-soft/20 mb-8">
+        <CardContent className="p-8">
+          <h3 className="text-xl font-semibold text-soft-charcoal mb-4">Need inspiration? Try these prompts:</h3>
+          <div className="grid md:grid-cols-2 gap-4">
+            {journalPrompts.map((prompt, index) => (
+              <Button
+                key={index}
+                variant="outline"
+                className="text-left p-4 h-auto rounded-2xl border border-pink-soft/20 hover:border-pink-soft transition-colors"
+                onClick={() => usePrompt(prompt.title)}
+              >
+                <div className="space-y-2">
+                  <div className="font-medium text-soft-charcoal">{prompt.title}</div>
+                  <div className="text-sm text-soft-charcoal/70">{prompt.description}</div>
+                </div>
+              </Button>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Past Entries */}
+      <Card className="bg-warm-white rounded-3xl shadow-sm border border-sage/10">
+        <CardContent className="p-8">
+          <h3 className="text-xl font-semibold text-soft-charcoal mb-6">Recent Entries</h3>
+          {journalEntries.isLoading ? (
+            <div className="text-center py-8 text-soft-charcoal/60">Loading your entries...</div>
+          ) : journalEntries.data && journalEntries.data.length > 0 ? (
+            <div className="space-y-4">
+              {journalEntries.data.slice(0, 5).map((entry) => (
+                <div key={entry.id} className="p-4 bg-light-gray rounded-2xl border-l-4 border-sage">
+                  <div className="flex justify-between items-start mb-2">
+                    <div className="space-y-1">
+                      {entry.title && (
+                        <div className="text-sm font-medium text-soft-charcoal">{entry.title}</div>
+                      )}
+                      <div className="text-xs text-soft-charcoal/60">
+                        {format(new Date(entry.date), "MMMM d")}
+                      </div>
+                    </div>
+                    <div className="text-xs text-soft-charcoal/60">
+                      {Math.ceil(entry.content.length / 300)} min read
+                    </div>
+                  </div>
+                  <p className="text-soft-charcoal/80 text-sm line-clamp-2">
+                    {entry.content.length > 150 
+                      ? entry.content.substring(0, 150) + "..."
+                      : entry.content
+                    }
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-8 text-soft-charcoal/60">
+              No journal entries yet. Start writing your first entry above! ✨
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default JournalPage;

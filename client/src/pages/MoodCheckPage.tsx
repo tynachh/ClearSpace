@@ -1,0 +1,213 @@
+import { useState } from "react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { useMood } from "@/hooks/useMood";
+import { cn } from "@/lib/utils";
+
+const moods = [
+  { id: "energetic", emoji: "⚡", label: "Energetic" },
+  { id: "calm", emoji: "🧘", label: "Calm" },
+  { id: "stressed", emoji: "😰", label: "Stressed" },
+  { id: "tired", emoji: "😴", label: "Tired" },
+  { id: "anxious", emoji: "😟", label: "Anxious" },
+  { id: "happy", emoji: "😊", label: "Happy" },
+  { id: "overwhelmed", emoji: "🤯", label: "Overwhelmed" },
+  { id: "focused", emoji: "🎯", label: "Focused" },
+];
+
+const moodInsights = {
+  energetic: {
+    title: "You're feeling energetic! ⚡",
+    description: "Perfect time for tackling challenging tasks and being productive.",
+    suggestions: ["Schedule important tasks now", "Use this energy for physical activity", "Take on creative projects"]
+  },
+  calm: {
+    title: "You're in a calm state 🧘",
+    description: "Great for reflection, deep work, and mindful activities.",
+    suggestions: ["Perfect time for studying", "Try some journaling", "Engage in creative activities"]
+  },
+  stressed: {
+    title: "Feeling stressed 😰",
+    description: "Let's create a gentle schedule to help you feel more centered.",
+    suggestions: ["Start with a breathing exercise", "Break tasks into smaller steps", "Schedule self-care breaks"]
+  },
+  tired: {
+    title: "You're feeling tired 😴",
+    description: "Let's plan a lighter day with restorative activities.",
+    suggestions: ["Prioritize rest and easy tasks", "Include gentle movement", "Early bedtime tonight"]
+  },
+  anxious: {
+    title: "Feeling anxious 😟",
+    description: "Let's create a supportive schedule to help you feel grounded.",
+    suggestions: ["Start with calming activities", "Include breathing exercises", "Connect with supportive people"]
+  },
+  happy: {
+    title: "You're feeling happy! 😊",
+    description: "Wonderful! Let's make the most of this positive energy.",
+    suggestions: ["Share this joy with others", "Work on meaningful projects", "Celebrate small wins"]
+  },
+  overwhelmed: {
+    title: "Feeling overwhelmed 🤯",
+    description: "Let's simplify your day and focus on what truly matters.",
+    suggestions: ["Prioritize only essential tasks", "Take regular breaks", "Ask for help when needed"]
+  },
+  focused: {
+    title: "You're feeling focused! 🎯",
+    description: "Perfect for deep work and important projects.",
+    suggestions: ["Tackle your most important task first", "Use time-blocking", "Minimize distractions"]
+  }
+};
+
+const MoodCheckPage = () => {
+  const [selectedMood, setSelectedMood] = useState<string | null>(null);
+  const [energy, setEnergy] = useState(5);
+  const { saveMoodEntry } = useMood();
+
+  const handleMoodSelect = (moodId: string) => {
+    setSelectedMood(moodId);
+  };
+
+  const handleSaveMood = () => {
+    if (selectedMood) {
+      saveMoodEntry.mutate({ mood: selectedMood, energy });
+    }
+  };
+
+  const selectedMoodData = selectedMood ? moodInsights[selectedMood as keyof typeof moodInsights] : null;
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 py-12 relative">
+      {/* Floating decorative elements */}
+      <div className="absolute top-10 right-8 w-12 h-12 bg-sage/30 rounded-full animate-float"></div>
+      <div className="absolute top-32 left-6 w-8 h-8 bg-pink-soft/40 rounded-full animate-float" style={{animationDelay: '1s'}}></div>
+      <div className="absolute bottom-20 right-16 w-16 h-16 bg-lavender/35 rounded-full animate-float" style={{animationDelay: '2s'}}></div>
+      <div className="absolute top-60 right-32 w-10 h-10 bg-mint/45 rounded-full animate-float" style={{animationDelay: '0.5s'}}></div>
+      <div className="absolute bottom-40 left-12 w-14 h-14 bg-sky-custom/30 rounded-full animate-float" style={{animationDelay: '1.5s'}}></div>
+      <div className="text-center mb-12">
+        <h1 className="text-3xl md:text-4xl font-bold text-soft-charcoal mb-4">How are you feeling today?</h1>
+        <p className="text-lg text-soft-charcoal/80">Let's check in with your mood and create a day that works for you</p>
+      </div>
+
+      {/* Mood Selection */}
+      <Card className="bg-warm-white rounded-3xl shadow-sm border border-sage/10 mb-8">
+        <CardContent className="p-8">
+          <h2 className="text-xl font-semibold text-soft-charcoal mb-6">Choose your current mood:</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {moods.map((mood) => (
+              <Button
+                key={mood.id}
+                variant="outline"
+                className={cn(
+                  "p-6 h-auto rounded-2xl border-2 transition-all duration-200 text-center flex flex-col items-center space-y-2",
+                  selectedMood === mood.id
+                    ? "border-sage bg-sage/10"
+                    : "border-sage/20 hover:border-sage"
+                )}
+                onClick={() => handleMoodSelect(mood.id)}
+              >
+                <div className="text-3xl">{mood.emoji}</div>
+                <div className="font-medium text-soft-charcoal">{mood.label}</div>
+              </Button>
+            ))}
+          </div>
+
+          {/* Energy Level */}
+          <div className="mt-8">
+            <h3 className="text-lg font-semibold text-soft-charcoal mb-4">Energy Level (1-10):</h3>
+            <div className="flex items-center space-x-4">
+              <span className="text-sm text-soft-charcoal/80">Low</span>
+              <input
+                type="range"
+                min="1"
+                max="10"
+                value={energy}
+                onChange={(e) => setEnergy(Number(e.target.value))}
+                className="flex-1 h-2 bg-sage/20 rounded-lg appearance-none cursor-pointer slider"
+              />
+              <span className="text-sm text-soft-charcoal/80">High</span>
+              <span className="text-lg font-semibold text-sage min-w-[2rem]">{energy}</span>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Mood Insights */}
+      {selectedMoodData && (
+        <Card className="bg-gradient-to-r from-sage/10 to-mint/10 rounded-3xl border border-sage/20 mb-8 animate-fade-in">
+          <CardContent className="p-8">
+            <h3 className="text-xl font-semibold text-soft-charcoal mb-4">Your personalized insights:</h3>
+            <div className="space-y-4">
+              <h4 className="text-lg font-semibold text-soft-charcoal">{selectedMoodData.title}</h4>
+              <p className="text-soft-charcoal/80">{selectedMoodData.description}</p>
+              <div className="space-y-2">
+                <h5 className="font-medium text-soft-charcoal">Suggested activities:</h5>
+                <ul className="space-y-2">
+                  {selectedMoodData.suggestions.map((suggestion, index) => (
+                    <li key={index} className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-sage rounded-full"></div>
+                      <span className="text-sm text-soft-charcoal/80">{suggestion}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="flex gap-4 mt-6">
+              <Button 
+                onClick={handleSaveMood}
+                disabled={saveMoodEntry.isPending}
+                className="bg-gradient-to-r from-sage to-sage-dark text-white px-6 py-3 rounded-full font-medium hover:shadow-lg transition-all duration-200"
+              >
+                {saveMoodEntry.isPending ? "Saving..." : "Save Mood Check"}
+              </Button>
+              <Link href="/planner">
+                <Button variant="outline" className="px-6 py-3 rounded-full font-medium border-sage hover:bg-sage/10 transition-all duration-200">
+                  Create Your Day Plan
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Quick Actions */}
+      <div className="grid md:grid-cols-3 gap-6">
+        <Card className="bg-warm-white rounded-2xl shadow-sm border border-sage/10">
+          <CardContent className="p-6">
+            <h3 className="text-lg font-semibold text-soft-charcoal mb-3">Quick Meditation</h3>
+            <p className="text-soft-charcoal/80 mb-4">5-minute breathing exercise</p>
+            <Link href="/meditation">
+              <Button className="bg-sage/20 text-sage px-4 py-2 rounded-full text-sm font-medium hover:bg-sage/30 transition-colors">
+                Start Now
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-warm-white rounded-2xl shadow-sm border border-sage/10">
+          <CardContent className="p-6">
+            <h3 className="text-lg font-semibold text-soft-charcoal mb-3">Brain Dump</h3>
+            <p className="text-soft-charcoal/80 mb-4">Clear your mind on paper</p>
+            <Link href="/journal">
+              <Button className="bg-pink-soft/20 text-pink-soft px-4 py-2 rounded-full text-sm font-medium hover:bg-pink-soft/30 transition-colors">
+                Write Now
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-warm-white rounded-2xl shadow-sm border border-sage/10">
+          <CardContent className="p-6">
+            <h3 className="text-lg font-semibold text-soft-charcoal mb-3">Daily Affirmation</h3>
+            <p className="text-soft-charcoal/80 mb-4">"You are capable of amazing things." ✨</p>
+            <Button className="bg-lavender/20 text-lavender px-4 py-2 rounded-full text-sm font-medium hover:bg-lavender/30 transition-colors">
+              New Quote
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+};
+
+export default MoodCheckPage;
