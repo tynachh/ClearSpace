@@ -17,19 +17,19 @@ const HomePage = () => {
       {/* Hero Section */}
       <section className="relative overflow-hidden py-20 px-4">
         <div className="max-w-6xl mx-auto text-center">
-          {/* Floating decorative elements */}
-          <div className="absolute top-20 left-10 w-16 h-16 bg-pink-soft/40 rounded-full animate-float"></div>
-          <div className="absolute top-32 right-16 w-12 h-12 bg-lavender/50 rounded-full animate-float" style={{animationDelay: '1s'}}></div>
-          <div className="absolute bottom-20 left-20 w-20 h-20 bg-mint/40 rounded-full animate-float" style={{animationDelay: '2s'}}></div>
-          <div className="absolute top-40 right-32 w-8 h-8 bg-sky-custom/35 rounded-full animate-float" style={{animationDelay: '0.5s'}}></div>
-          <div className="absolute bottom-32 right-12 w-14 h-14 bg-sage/35 rounded-full animate-float" style={{animationDelay: '1.5s'}}></div>
-          <div className="absolute top-60 left-32 w-10 h-10 bg-pink-soft/45 rounded-full animate-float" style={{animationDelay: '2.5s'}}></div>
-          <div className="absolute bottom-40 left-40 w-6 h-6 bg-lavender/60 rounded-full animate-float" style={{animationDelay: '3s'}}></div>
-          <div className="absolute top-80 right-40 w-18 h-18 bg-mint/50 rounded-full animate-float" style={{animationDelay: '0.8s'}}></div>
+          {/* Floating decorative elements - Testing with solid colors */}
+          <div className="absolute top-20 left-10 w-16 h-16 rounded-full animate-float" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.4}}></div>
+          <div className="absolute top-32 right-16 w-12 h-12 rounded-full animate-float" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.5, animationDelay: '1s'}}></div>
+          <div className="absolute bottom-20 left-20 w-20 h-20 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 78%, 85%)', opacity: 0.4, animationDelay: '2s'}}></div>
+          <div className="absolute top-40 right-32 w-8 h-8 rounded-full animate-float" style={{backgroundColor: 'hsl(195, 100%, 51%)', opacity: 0.35, animationDelay: '0.5s'}}></div>
+          <div className="absolute bottom-32 right-12 w-14 h-14 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 55%, 68%)', opacity: 0.35, animationDelay: '1.5s'}}></div>
+          <div className="absolute top-60 left-32 w-10 h-10 rounded-full animate-float" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.45, animationDelay: '2.5s'}}></div>
+          <div className="absolute bottom-40 left-40 w-6 h-6 rounded-full animate-float" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.6, animationDelay: '3s'}}></div>
+          <div className="absolute top-80 right-40 w-18 h-18 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 78%, 85%)', opacity: 0.5, animationDelay: '0.8s'}}></div>
           {/* Small sparkly circles */}
-          <div className="absolute top-36 left-16 w-3 h-3 bg-sky-custom/60 rounded-full animate-sparkle" style={{animationDelay: '1.2s'}}></div>
-          <div className="absolute bottom-60 right-20 w-4 h-4 bg-pink-soft/70 rounded-full animate-sparkle" style={{animationDelay: '2.3s'}}></div>
-          <div className="absolute top-72 left-48 w-2 h-2 bg-lavender/80 rounded-full animate-sparkle" style={{animationDelay: '0.7s'}}></div>
+          <div className="absolute top-36 left-16 w-3 h-3 rounded-full animate-sparkle" style={{backgroundColor: 'hsl(195, 100%, 51%)', opacity: 0.6, animationDelay: '1.2s'}}></div>
+          <div className="absolute bottom-60 right-20 w-4 h-4 rounded-full animate-sparkle" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.7, animationDelay: '2.3s'}}></div>
+          <div className="absolute top-72 left-48 w-2 h-2 rounded-full animate-sparkle" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.8, animationDelay: '0.7s'}}></div>
           
           <div className="relative z-10">
             <h1 className="text-4xl md:text-6xl font-bold text-soft-charcoal mb-6 leading-tight">

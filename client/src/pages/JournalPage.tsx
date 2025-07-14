@@ -49,11 +49,11 @@ const JournalPage = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 relative">
       {/* Floating decorative elements */}
-      <div className="absolute top-16 left-8 w-10 h-10 bg-mint/40 rounded-full animate-float"></div>
-      <div className="absolute top-40 right-12 w-14 h-14 bg-pink-soft/35 rounded-full animate-float" style={{animationDelay: '1s'}}></div>
-      <div className="absolute bottom-32 left-16 w-12 h-12 bg-lavender/45 rounded-full animate-float" style={{animationDelay: '2s'}}></div>
-      <div className="absolute top-80 right-8 w-8 h-8 bg-sage/40 rounded-full animate-float" style={{animationDelay: '0.5s'}}></div>
-      <div className="absolute bottom-16 right-24 w-16 h-16 bg-sky-custom/30 rounded-full animate-float" style={{animationDelay: '1.5s'}}></div>
+      <div className="absolute top-16 left-8 w-10 h-10 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 78%, 85%)', opacity: 0.4}}></div>
+      <div className="absolute top-40 right-12 w-14 h-14 rounded-full animate-float" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.35, animationDelay: '1s'}}></div>
+      <div className="absolute bottom-32 left-16 w-12 h-12 rounded-full animate-float" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.45, animationDelay: '2s'}}></div>
+      <div className="absolute top-80 right-8 w-8 h-8 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 55%, 68%)', opacity: 0.4, animationDelay: '0.5s'}}></div>
+      <div className="absolute bottom-16 right-24 w-16 h-16 rounded-full animate-float" style={{backgroundColor: 'hsl(195, 100%, 51%)', opacity: 0.3, animationDelay: '1.5s'}}></div>
       <div className="text-center mb-12">
         <h1 className="text-3xl md:text-4xl font-bold text-soft-charcoal mb-4">Brain Dump Journal</h1>
         <p className="text-lg text-soft-charcoal/80">Get it all out. This is your judgment-free zone to clear your head.</p>
