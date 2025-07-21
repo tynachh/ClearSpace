@@ -6,6 +6,22 @@ import { GraduationCap, Users, Heart, Dumbbell } from "lucide-react";
 const BalancePage = () => {
   const { balanceEntries, saveBalanceEntry } = useBalance();
 
+  // Daily motivational quotes
+  const dailyQuotes = [
+    "Balance isn't perfection - it's progress and self-compassion 💙",
+    "Small steps in all areas create lasting life harmony ✨",
+    "Your worth isn't measured by productivity alone 🌱",
+    "It's okay to prioritize different areas on different days 💜",
+    "Balance looks different for everyone - find what works for you 🤗",
+    "Self-care isn't selfish - it's necessary for everything else 💪",
+    "You're managing more than you realize - give yourself credit 🌟"
+  ];
+
+  const getDailyQuote = () => {
+    const day = new Date().getDate();
+    return dailyQuotes[day % dailyQuotes.length];
+  };
+
   // Calculate balance score (this would be based on actual data in a real app)
   const balanceScore = 7.2;
   const categories = [
@@ -212,6 +228,17 @@ const BalancePage = () => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Daily Quote */}
+      <div className="text-center mt-16 mb-8">
+        <Card className="bg-gradient-to-r from-sage/10 to-mint/10 rounded-3xl border border-sage/20 inline-block">
+          <CardContent className="p-6">
+            <p className="text-soft-charcoal/80 italic text-lg">
+              {getDailyQuote()}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 };

@@ -64,6 +64,22 @@ const MoodCheckPage = () => {
   const [energy, setEnergy] = useState(5);
   const { saveMoodEntry } = useMood();
 
+  // Daily motivational quotes
+  const dailyQuotes = [
+    "It's okay to not be okay - your feelings are valid 💙",
+    "You're doing better than you think you are ✨",
+    "Small progress is still progress - be proud of yourself 🌱",
+    "Your mood right now is temporary - this too shall pass 💜",
+    "Taking time to check in with yourself is self-care 🤗",
+    "You have the strength to handle whatever today brings 💪",
+    "Your mental health matters more than anything else 🌟"
+  ];
+
+  const getDailyQuote = () => {
+    const day = new Date().getDate();
+    return dailyQuotes[day % dailyQuotes.length];
+  };
+
   const handleMoodSelect = (moodId: string) => {
     setSelectedMood(moodId);
   };
@@ -203,6 +219,17 @@ const MoodCheckPage = () => {
             <Button className="bg-lavender/20 text-lavender px-4 py-2 rounded-full text-sm font-medium hover:bg-lavender/30 transition-colors">
               New Quote
             </Button>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Daily Quote */}
+      <div className="text-center mt-16 mb-8">
+        <Card className="bg-gradient-to-r from-sage/10 to-mint/10 rounded-3xl border border-sage/20 inline-block">
+          <CardContent className="p-6">
+            <p className="text-soft-charcoal/80 italic text-lg">
+              {getDailyQuote()}
+            </p>
           </CardContent>
         </Card>
       </div>

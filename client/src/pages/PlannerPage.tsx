@@ -11,6 +11,22 @@ const PlannerPage = () => {
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const { tasks, wellness, toggleTask, addTask } = usePlanner();
 
+  // Daily motivational quotes
+  const dailyQuotes = [
+    "Planning isn't about perfection - it's about intention and self-care 💙",
+    "Your energy is precious - plan to protect and nurture it ✨",
+    "Small, mindful steps create sustainable progress 🌱",
+    "It's okay to adjust your plans as your needs change 💜",
+    "You don't have to do everything today - prioritize what matters most 🤗",
+    "Rest and breaks are productive parts of your plan 💪",
+    "You're capable of creating a day that serves your wellbeing 🌟"
+  ];
+
+  const getDailyQuote = () => {
+    const day = new Date().getDate();
+    return dailyQuotes[day % dailyQuotes.length];
+  };
+
   useEffect(() => {
     let interval: NodeJS.Timeout;
     if (isTimerRunning && timerTime > 0) {
@@ -87,13 +103,7 @@ const PlannerPage = () => {
           </div>
 
           {/* Quick Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-warm-white rounded-2xl p-4 text-center">
-              <div className="text-lg font-bold text-sage">
-                {tasks.data ? tasks.data.filter(t => t.completed).length : 0}/{tasks.data?.length || 0}
-              </div>
-              <div className="text-sm text-soft-charcoal/80">Tasks Done</div>
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             <div className="bg-warm-white rounded-2xl p-4 text-center">
               <div className="text-lg font-bold text-sky-custom">{currentWater}/{waterGoal}</div>
               <div className="text-sm text-soft-charcoal/80">Water Glasses</div>
@@ -143,41 +153,23 @@ const PlannerPage = () => {
             </CardContent>
           </Card>
 
-          {/* To-Do List */}
+          {/* Wellness Reflection */}
           <Card className="bg-warm-white rounded-3xl shadow-sm border border-sage/10">
             <CardContent className="p-8">
-              <div className="flex justify-between items-center mb-6">
-                <h3 className="text-xl font-semibold text-soft-charcoal">To-Do List</h3>
-                <Button 
-                  onClick={() => addTask.mutate({ title: "New task", priority: "medium" })}
-                  className="bg-pink-soft/20 text-pink-soft px-4 py-2 rounded-full text-sm font-medium hover:bg-pink-soft/30 transition-colors"
-                >
-                  <Plus className="w-4 h-4 mr-2" />
-                  Add Task
-                </Button>
-              </div>
-              <div className="space-y-3">
-                {tasks.data?.map((task) => (
-                  <div 
-                    key={task.id}
-                    className={`flex items-center space-x-3 p-3 rounded-2xl transition-colors cursor-pointer ${
-                      task.completed ? 'bg-light-gray' : 'bg-warm-white border-2 border-sage/30 hover:bg-sage/10'
-                    }`}
-                    onClick={() => toggleTask.mutate({ id: task.id, completed: !task.completed })}
-                  >
-                    <Checkbox checked={task.completed} className="rounded border-sage text-sage focus:ring-sage" />
-                    <span className={task.completed ? "line-through text-soft-charcoal/60" : "text-soft-charcoal"}>
-                      {task.title}
-                    </span>
-                    <div className={`ml-auto px-2 py-1 rounded-full text-xs ${
-                      task.priority === 'high' ? 'bg-sage/20 text-sage' :
-                      task.priority === 'medium' ? 'bg-pink-soft/20 text-pink-soft' :
-                      'bg-lavender/20 text-lavender'
-                    }`}>
-                      {task.priority}
-                    </div>
-                  </div>
-                ))}
+              <h3 className="text-xl font-semibold text-soft-charcoal mb-6">Wellness Check-In</h3>
+              <div className="space-y-4">
+                <div className="p-4 bg-sage/10 rounded-2xl">
+                  <h4 className="font-medium text-soft-charcoal mb-2">How are you feeling right now?</h4>
+                  <p className="text-sm text-soft-charcoal/80">Take a moment to acknowledge your current state - physically, mentally, and emotionally.</p>
+                </div>
+                <div className="p-4 bg-sky-custom/10 rounded-2xl">
+                  <h4 className="font-medium text-soft-charcoal mb-2">What does your body need today?</h4>
+                  <p className="text-sm text-soft-charcoal/80">Movement, rest, nourishment, or something else?</p>
+                </div>
+                <div className="p-4 bg-pink-soft/10 rounded-2xl">
+                  <h4 className="font-medium text-soft-charcoal mb-2">One thing you're grateful for:</h4>
+                  <p className="text-sm text-soft-charcoal/80">Even small moments of appreciation can shift your day.</p>
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -306,6 +298,17 @@ const PlannerPage = () => {
             </CardContent>
           </Card>
         </div>
+      </div>
+
+      {/* Daily Quote */}
+      <div className="text-center mt-16 mb-8">
+        <Card className="bg-gradient-to-r from-sky-custom/10 to-mint/10 rounded-3xl border border-sky-custom/20 inline-block">
+          <CardContent className="p-6">
+            <p className="text-soft-charcoal/80 italic text-lg">
+              {getDailyQuote()}
+            </p>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

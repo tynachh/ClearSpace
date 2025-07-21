@@ -60,6 +60,7 @@ export const thoughtBubbles = pgTable("thought_bubbles", {
   userId: integer("user_id").notNull(),
   content: text("content").notNull(),
   color: text("color").notNull().default("sage"),
+  priority: text("priority").notNull().default("medium"),
   date: timestamp("date").notNull().defaultNow(),
 });
 

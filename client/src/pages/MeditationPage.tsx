@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Play, Pause, SkipBack, SkipForward, Wind, Brain, Moon, Leaf, GraduationCap, Heart, Shield } from "lucide-react";
+import { Play, Pause, RotateCcw, Wind, Brain, Moon } from "lucide-react";
 
 const quickSessions = [
   {
@@ -36,46 +36,42 @@ const quickSessions = [
   }
 ];
 
-const meditationLibrary = [
-  {
-    id: "morning-energy",
-    title: "Morning Energy",
-    description: "Start your day with intention",
-    duration: "8 min",
-    icon: Leaf,
-    color: "from-sage to-mint"
-  },
-  {
-    id: "study-focus",
-    title: "Study Focus", 
-    description: "Clear your mind for learning",
-    duration: "12 min",
-    icon: GraduationCap,
-    color: "from-sky-custom to-sky-light"
-  },
-  {
-    id: "self-compassion",
-    title: "Self-Compassion",
-    description: "Be kind to yourself",
-    duration: "10 min",
-    icon: Heart,
-    color: "from-pink-soft to-lavender"
-  },
-  {
-    id: "anxiety-relief",
-    title: "Anxiety Relief",
-    description: "Find your calm center",
-    duration: "7 min", 
-    icon: Shield,
-    color: "from-lavender to-mint"
-  }
-];
+
 
 const MeditationPage = () => {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(154); // 2:34 in seconds
-  const [totalTime] = useState(300); // 5:00 in seconds
+  const [isTimerRunning, setIsTimerRunning] = useState(false);
+  const [timerSeconds, setTimerSeconds] = useState(0);
+  const [selectedDuration, setSelectedDuration] = useState(5); // 5 minutes default
   const [breathText, setBreathText] = useState("Breathe");
+
+  // Daily motivational quotes
+  const dailyQuotes = [
+    "Breathe in peace, breathe out stress - you're exactly where you need to be 🧘",
+    "Every moment of stillness is a gift you give yourself ✨",
+    "Your mind is like the sky - clouds of thoughts will pass 💙",
+    "In this moment, you are enough, you have enough, you do enough 🌱",
+    "Meditation isn't about stopping thoughts - it's about observing them 💜",
+    "Find peace in the present moment - it's the only one that exists 🌟",
+    "Your breath is your anchor to the present moment 🤗"
+  ];
+
+  const getDailyQuote = () => {
+    const day = new Date().getDate();
+    return dailyQuotes[day % dailyQuotes.length];
+  };
+
+  useEffect(() => {
+    // Timer countdown
+    let interval: NodeJS.Timeout;
+    if (isTimerRunning && timerSeconds > 0) {
+      interval = setInterval(() => {
+        setTimerSeconds((prev) => prev - 1);
+      }, 1000);
+    } else if (timerSeconds === 0 && isTimerRunning) {
+      setIsTimerRunning(false);
+    }
+    return () => clearInterval(interval);
+  }, [isTimerRunning, timerSeconds]);
 
   useEffect(() => {
     // Breathing animation cycle
@@ -100,11 +96,20 @@ const MeditationPage = () => {
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
-  const togglePlayPause = () => {
-    setIsPlaying(!isPlaying);
+  const startTimer = (minutes: number) => {
+    setSelectedDuration(minutes);
+    setTimerSeconds(minutes * 60);
+    setIsTimerRunning(true);
   };
 
-  const progressPercentage = (currentTime / totalTime) * 100;
+  const toggleTimer = () => {
+    setIsTimerRunning(!isTimerRunning);
+  };
+
+  const resetTimer = () => {
+    setIsTimerRunning(false);
+    setTimerSeconds(selectedDuration * 60);
+  };
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 relative">
@@ -163,72 +168,67 @@ const MeditationPage = () => {
             </div>
           </div>
 
-          {/* Session Controls */}
-          <div className="flex justify-center items-center space-x-6 mb-8">
-            <Button variant="outline" size="icon" className="w-12 h-12 bg-sage/20 rounded-full hover:bg-sage/30">
-              <SkipBack className="w-5 h-5 text-sage" />
+          {/* Timer Controls */}
+          <div className="flex justify-center items-center space-x-4 mb-8">
+            <Button 
+              onClick={() => startTimer(5)}
+              variant={selectedDuration === 5 ? "default" : "outline"}
+              className="px-4 py-2 rounded-full"
+            >
+              5 min
             </Button>
             <Button 
-              onClick={togglePlayPause}
-              className="w-16 h-16 bg-gradient-to-r from-sage to-sage-dark rounded-full hover:shadow-lg transition-all duration-200"
+              onClick={() => startTimer(10)}
+              variant={selectedDuration === 10 ? "default" : "outline"}
+              className="px-4 py-2 rounded-full"
             >
-              {isPlaying ? (
-                <Pause className="w-6 h-6 text-white" />
-              ) : (
-                <Play className="w-6 h-6 text-white ml-1" />
-              )}
+              10 min
             </Button>
-            <Button variant="outline" size="icon" className="w-12 h-12 bg-sage/20 rounded-full hover:bg-sage/30">
-              <SkipForward className="w-5 h-5 text-sage" />
+            <Button 
+              onClick={() => startTimer(15)}
+              variant={selectedDuration === 15 ? "default" : "outline"}
+              className="px-4 py-2 rounded-full"
+            >
+              15 min
             </Button>
           </div>
 
-          {/* Progress */}
-          <div className="space-y-4">
-            <div className="flex justify-between text-sm text-soft-charcoal/80">
-              <span>{formatTime(currentTime)}</span>
-              <span>{formatTime(totalTime)}</span>
+          {/* Timer Display */}
+          <div className="text-center mb-6">
+            <div className="text-4xl font-bold text-sage mb-4">
+              {formatTime(timerSeconds)}
             </div>
-            <div className="w-full bg-sage/20 rounded-full h-2">
-              <div 
-                className="bg-gradient-to-r from-sage to-sage-dark h-2 rounded-full transition-all duration-300"
-                style={{ width: `${progressPercentage}%` }}
-              ></div>
+            <div className="flex justify-center space-x-4">
+              <Button 
+                onClick={toggleTimer}
+                className="bg-gradient-to-r from-sage to-sage-dark text-white px-6 py-3 rounded-full"
+              >
+                {isTimerRunning ? <Pause className="w-4 h-4 mr-2" /> : <Play className="w-4 h-4 mr-2" />}
+                {isTimerRunning ? "Pause" : "Start"}
+              </Button>
+              <Button 
+                onClick={resetTimer}
+                variant="outline"
+                className="px-6 py-3 rounded-full"
+              >
+                <RotateCcw className="w-4 h-4 mr-2" />
+                Reset
+              </Button>
             </div>
           </div>
         </CardContent>
       </Card>
 
-      {/* Meditation Library */}
-      <Card className="bg-warm-white rounded-3xl shadow-sm border border-sage/10">
-        <CardContent className="p-8">
-          <h3 className="text-xl font-semibold text-soft-charcoal mb-6">Meditation Library</h3>
-          <div className="grid md:grid-cols-2 gap-4">
-            {meditationLibrary.map((meditation) => {
-              const IconComponent = meditation.icon;
-              return (
-                <div 
-                  key={meditation.id}
-                  className="p-4 border border-sage/20 rounded-2xl hover:border-sage transition-colors cursor-pointer"
-                >
-                  <div className="flex items-center space-x-4">
-                    <div className={`w-12 h-12 bg-gradient-to-br ${meditation.color} rounded-xl flex items-center justify-center`}>
-                      <IconComponent className="w-6 h-6 text-white" />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-medium text-soft-charcoal">{meditation.title}</h4>
-                      <p className="text-sm text-soft-charcoal/80">{meditation.description} • {meditation.duration}</p>
-                    </div>
-                    <Button variant="outline" size="icon" className="w-8 h-8 bg-sage/20 rounded-full hover:bg-sage/30">
-                      <Play className="w-3 h-3 text-sage" />
-                    </Button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </CardContent>
-      </Card>
+      {/* Daily Quote */}
+      <div className="text-center mt-16 mb-8">
+        <Card className="bg-gradient-to-r from-lavender/10 to-mint/10 rounded-3xl border border-lavender/20 inline-block">
+          <CardContent className="p-6">
+            <p className="text-soft-charcoal/80 italic text-lg">
+              {getDailyQuote()}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 };

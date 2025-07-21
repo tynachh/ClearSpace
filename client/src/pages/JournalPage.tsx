@@ -29,6 +29,22 @@ const JournalPage = () => {
   const [title, setTitle] = useState("");
   const { journalEntries, saveJournalEntry } = useJournal();
 
+  // Daily motivational quotes
+  const dailyQuotes = [
+    "Your story matters - every word you write is valid 📝",
+    "Feelings are temporary visitors - let them flow through your pen ✨", 
+    "There's no wrong way to express yourself in these pages 💙",
+    "Your thoughts deserve space to breathe and be heard 🌱",
+    "Writing is healing - be gentle with yourself today 💜",
+    "Every entry is a step toward understanding yourself better 🌟",
+    "Your journal is your safe space - write freely 🤗"
+  ];
+
+  const getDailyQuote = () => {
+    const day = new Date().getDate();
+    return dailyQuotes[day % dailyQuotes.length];
+  };
+
   const handleSave = () => {
     if (entry.trim()) {
       saveJournalEntry.mutate({
@@ -160,6 +176,17 @@ const JournalPage = () => {
           )}
         </CardContent>
       </Card>
+
+      {/* Daily Quote */}
+      <div className="text-center mt-16 mb-8">
+        <Card className="bg-gradient-to-r from-pink-soft/10 to-lavender/10 rounded-3xl border border-pink-soft/20 inline-block">
+          <CardContent className="p-6">
+            <p className="text-soft-charcoal/80 italic text-lg">
+              {getDailyQuote()}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 };
