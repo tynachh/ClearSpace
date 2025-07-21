@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { useJournal } from "@/hooks/useJournal";
 import { format } from "date-fns";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 const journalPrompts = [
   {
@@ -27,6 +28,8 @@ const journalPrompts = [
 const JournalPage = () => {
   const [entry, setEntry] = useState("");
   const [title, setTitle] = useState("");
+  const [showAllEntries, setShowAllEntries] = useState(false);
+  const [expandedEntry, setExpandedEntry] = useState<number | null>(null);
   const { journalEntries, saveJournalEntry } = useJournal();
 
   // Daily motivational quotes
@@ -116,23 +119,36 @@ const JournalPage = () => {
       </Card>
 
       {/* Journal Prompts */}
-      <Card className="bg-gradient-to-r from-pink-soft/10 to-lavender/10 rounded-3xl border border-pink-soft/20 mb-8">
+      <Card className="bg-gradient-to-br from-pink-soft/8 to-lavender/8 rounded-3xl border border-pink-soft/15 mb-8 shadow-sm">
         <CardContent className="p-8">
-          <h3 className="text-xl font-semibold text-soft-charcoal mb-4">Need inspiration? Try these prompts:</h3>
+          <div className="text-center mb-6">
+            <h3 className="text-xl font-semibold text-soft-charcoal mb-2">✨ Need a spark of inspiration? ✨</h3>
+            <p className="text-sm text-soft-charcoal/70">Click any prompt below to add it to your journal entry</p>
+          </div>
           <div className="grid md:grid-cols-2 gap-4">
             {journalPrompts.map((prompt, index) => (
               <Button
                 key={index}
                 variant="outline"
-                className="text-left p-4 h-auto rounded-2xl border border-pink-soft/20 hover:border-pink-soft transition-colors"
+                className="group text-left p-5 h-auto rounded-2xl border-2 border-pink-soft/20 hover:border-pink-soft hover:shadow-md transition-all duration-200 bg-warm-white/50 hover:bg-warm-white"
                 onClick={() => usePrompt(prompt.title)}
               >
-                <div className="space-y-2">
-                  <div className="font-medium text-soft-charcoal">{prompt.title}</div>
-                  <div className="text-sm text-soft-charcoal/70">{prompt.description}</div>
+                <div className="space-y-3">
+                  <div className="flex items-start justify-between">
+                    <div className="font-semibold text-soft-charcoal group-hover:text-pink-soft transition-colors">
+                      {prompt.title}
+                    </div>
+                    <div className="text-pink-soft/60 group-hover:text-pink-soft transition-colors text-sm">+</div>
+                  </div>
+                  <div className="text-sm text-soft-charcoal/70 leading-relaxed">
+                    {prompt.description}
+                  </div>
                 </div>
               </Button>
             ))}
+          </div>
+          <div className="mt-6 text-center">
+            <p className="text-xs text-soft-charcoal/60">💡 These prompts will be added to your current entry - you can edit them however you like!</p>
           </div>
         </CardContent>
       </Card>
@@ -140,32 +156,75 @@ const JournalPage = () => {
       {/* Past Entries */}
       <Card className="bg-warm-white rounded-3xl shadow-sm border border-sage/10">
         <CardContent className="p-8">
-          <h3 className="text-xl font-semibold text-soft-charcoal mb-6">Recent Entries</h3>
+          <div className="flex justify-between items-center mb-6">
+            <h3 className="text-xl font-semibold text-soft-charcoal">Your Journal History</h3>
+            {journalEntries.data && journalEntries.data.length > 3 && (
+              <Button
+                variant="ghost"
+                onClick={() => setShowAllEntries(!showAllEntries)}
+                className="text-sage hover:text-sage-dark"
+              >
+                {showAllEntries ? (
+                  <>Show Less <ChevronUp className="ml-1 h-4 w-4" /></>
+                ) : (
+                  <>Show All ({journalEntries.data.length}) <ChevronDown className="ml-1 h-4 w-4" /></>
+                )}
+              </Button>
+            )}
+          </div>
+          
           {journalEntries.isLoading ? (
             <div className="text-center py-8 text-soft-charcoal/60">Loading your entries...</div>
           ) : journalEntries.data && journalEntries.data.length > 0 ? (
             <div className="space-y-4">
-              {journalEntries.data.slice(0, 5).map((entry) => (
-                <div key={entry.id} className="p-4 bg-light-gray rounded-2xl border-l-4 border-sage">
-                  <div className="flex justify-between items-start mb-2">
-                    <div className="space-y-1">
+              {(showAllEntries ? journalEntries.data : journalEntries.data.slice(0, 3)).map((entry) => (
+                <div key={entry.id} className="p-5 bg-gradient-to-r from-sage/5 to-mint/5 rounded-2xl border border-sage/10 hover:border-sage/20 transition-colors cursor-pointer">
+                  <div className="flex justify-between items-start mb-3">
+                    <div className="space-y-2">
                       {entry.title && (
-                        <div className="text-sm font-medium text-soft-charcoal">{entry.title}</div>
+                        <div className="text-lg font-semibold text-soft-charcoal">{entry.title}</div>
                       )}
-                      <div className="text-xs text-soft-charcoal/60">
-                        {format(new Date(entry.date), "MMMM d")}
+                      <div className="flex items-center gap-3 text-sm text-soft-charcoal/60">
+                        <span>{format(new Date(entry.date), "MMMM d, yyyy")}</span>
+                        <span>•</span>
+                        <span>{Math.ceil(entry.content.length / 300)} min read</span>
+                        <span>•</span>
+                        <span>{entry.content.split(' ').length} words</span>
                       </div>
                     </div>
-                    <div className="text-xs text-soft-charcoal/60">
-                      {Math.ceil(entry.content.length / 300)} min read
-                    </div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setExpandedEntry(expandedEntry === entry.id ? null : entry.id)}
+                      className="text-sage hover:text-sage-dark p-2"
+                    >
+                      {expandedEntry === entry.id ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                    </Button>
                   </div>
-                  <p className="text-soft-charcoal/80 text-sm line-clamp-2">
-                    {entry.content.length > 150 
-                      ? entry.content.substring(0, 150) + "..."
-                      : entry.content
-                    }
-                  </p>
+                  
+                  <div className="text-soft-charcoal/80 text-sm leading-relaxed">
+                    {expandedEntry === entry.id ? (
+                      <div className="whitespace-pre-wrap">{entry.content}</div>
+                    ) : (
+                      <div className="line-clamp-3">
+                        {entry.content.length > 180 
+                          ? entry.content.substring(0, 180) + "..."
+                          : entry.content
+                        }
+                      </div>
+                    )}
+                  </div>
+                  
+                  {expandedEntry !== entry.id && entry.content.length > 180 && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setExpandedEntry(entry.id)}
+                      className="mt-2 text-sage hover:text-sage-dark p-0 h-auto"
+                    >
+                      Read more
+                    </Button>
+                  )}
                 </div>
               ))}
             </div>

@@ -43,6 +43,9 @@ const MeditationPage = () => {
   const [timerSeconds, setTimerSeconds] = useState(0);
   const [selectedDuration, setSelectedDuration] = useState(5); // 5 minutes default
   const [breathText, setBreathText] = useState("Breathe");
+  const [activeSession, setActiveSession] = useState<string | null>(null);
+  const [sessionPhase, setSessionPhase] = useState("");
+  const [motivationalQuote, setMotivationalQuote] = useState("");
 
   // Daily motivational quotes
   const dailyQuotes = [
@@ -55,6 +58,44 @@ const MeditationPage = () => {
     "Your breath is your anchor to the present moment 🤗"
   ];
 
+  // Sleep prep motivational quotes
+  const sleepQuotes = [
+    "You've done enough today - now let yourself rest 🌙",
+    "Tomorrow is a fresh start, tonight is for peace ✨",
+    "Your mind and body deserve this gentle rest 💙",
+    "Let go of today's worries - they can wait until tomorrow 🌱",
+    "You are safe, you are loved, you are enough 💜",
+    "Each breath brings you deeper into peaceful sleep 🤗",
+    "Rest is not a luxury, it's a necessity for your wellbeing 🌟",
+    "Allow yourself to sink into the comfort of this moment 💤"
+  ];
+
+  // Focus flow exercises
+  const focusExercises = {
+    breathing: {
+      title: "Box Breathing",
+      instruction: "Breathe in for 4, hold for 4, out for 4, hold for 4",
+      duration: 2
+    },
+    mindDump: {
+      title: "Brain Dump",
+      instruction: "Let all your thoughts flow out - write them down or just think them through",
+      duration: 3
+    },
+    movement: {
+      title: "Gentle Movement",
+      instruction: "Stretch your neck, roll your shoulders, wiggle your fingers",
+      activities: [
+        "Roll your shoulders backwards 5 times",
+        "Stretch your neck side to side",
+        "Take 3 deep breaths with arm raises", 
+        "Wiggle your fingers and toes",
+        "Gentle neck rolls (3 each direction)",
+        "Shoulder blade squeezes (hold for 5 seconds)"
+      ]
+    }
+  };
+
   const getDailyQuote = () => {
     const day = new Date().getDate();
     return dailyQuotes[day % dailyQuotes.length];
@@ -65,13 +106,41 @@ const MeditationPage = () => {
     let interval: NodeJS.Timeout;
     if (isTimerRunning && timerSeconds > 0) {
       interval = setInterval(() => {
-        setTimerSeconds((prev) => prev - 1);
+        setTimerSeconds((prev) => {
+          const newSeconds = prev - 1;
+          
+          // Handle session-specific logic
+          if (activeSession === "focus-flow") {
+            const totalDuration = 10 * 60; // 10 minutes
+            const elapsed = totalDuration - newSeconds;
+            
+            if (elapsed === 0) {
+              setSessionPhase("Box Breathing - Reset Your Breath");
+            } else if (elapsed === 2 * 60) {
+              setSessionPhase("Brain Dump - Clear Your Mind Fast");
+            } else if (elapsed === 5 * 60) {
+              setSessionPhase("Gentle Movement - Move Your Body");
+            }
+          } else if (activeSession === "sleep-prep") {
+            // Show new quote every minute for sleep prep
+            const elapsed = selectedDuration * 60 - newSeconds;
+            if (elapsed > 0 && elapsed % 60 === 0) {
+              const randomQuote = sleepQuotes[Math.floor(Math.random() * sleepQuotes.length)];
+              setMotivationalQuote(randomQuote);
+            }
+          }
+          
+          return newSeconds;
+        });
       }, 1000);
     } else if (timerSeconds === 0 && isTimerRunning) {
       setIsTimerRunning(false);
+      setActiveSession(null);
+      setSessionPhase("");
+      setMotivationalQuote("");
     }
     return () => clearInterval(interval);
-  }, [isTimerRunning, timerSeconds]);
+  }, [isTimerRunning, timerSeconds, activeSession, selectedDuration]);
 
   useEffect(() => {
     // Breathing animation cycle
@@ -99,6 +168,27 @@ const MeditationPage = () => {
   const startTimer = (minutes: number) => {
     setSelectedDuration(minutes);
     setTimerSeconds(minutes * 60);
+    setIsTimerRunning(true);
+  };
+
+  const startSession = (sessionId: string) => {
+    let duration = 5; // default
+    
+    if (sessionId === "quick-calm") {
+      duration = 5;
+      setSessionPhase("5-Minute Breathing Exercise for Focus");
+    } else if (sessionId === "focus-flow") {
+      duration = 10;
+      setSessionPhase("Box Breathing - Reset Your Breath");
+    } else if (sessionId === "sleep-prep") {
+      duration = 15;
+      setSessionPhase("Peaceful Breathing for Sleep");
+      setMotivationalQuote(sleepQuotes[0]);
+    }
+    
+    setActiveSession(sessionId);
+    setSelectedDuration(duration);
+    setTimerSeconds(duration * 60);
     setIsTimerRunning(true);
   };
 
@@ -139,7 +229,10 @@ const MeditationPage = () => {
                   <p className="text-soft-charcoal/80 text-sm">{session.duration}</p>
                 </div>
                 <p className="text-soft-charcoal/80 mb-6 text-center">{session.description}</p>
-                <Button className={`w-full ${session.buttonColor} text-white py-3 rounded-full font-medium transition-colors`}>
+                <Button 
+                  onClick={() => startSession(session.id)}
+                  className={`w-full ${session.buttonColor} text-white py-3 rounded-full font-medium transition-colors`}
+                >
                   <Play className="w-4 h-4 mr-2" />
                   Start Session
                 </Button>
@@ -153,9 +246,41 @@ const MeditationPage = () => {
       <Card className="bg-warm-white rounded-3xl shadow-sm border border-sage/10 mb-8">
         <CardContent className="p-8">
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-semibold text-soft-charcoal mb-2">Breathing Exercise</h3>
-            <p className="text-soft-charcoal/80">Follow the rhythm and breathe deeply</p>
+            <h3 className="text-2xl font-semibold text-soft-charcoal mb-2">
+              {activeSession ? sessionPhase : "Breathing Exercise"}
+            </h3>
+            <p className="text-soft-charcoal/80">
+              {activeSession === "focus-flow" ? "Follow the phases to boost your concentration" :
+               activeSession === "quick-calm" ? "5 minutes of focused breathing for quick calm" :
+               activeSession === "sleep-prep" ? "Gentle breathing to prepare for restful sleep" :
+               "Follow the rhythm and breathe deeply"}
+            </p>
           </div>
+
+          {/* Session-specific content */}
+          {activeSession === "focus-flow" && sessionPhase.includes("Movement") && (
+            <div className="mb-6 p-4 bg-gradient-to-r from-mint/10 to-sage/10 rounded-2xl border border-mint/20">
+              <h4 className="font-semibold text-soft-charcoal mb-3">💧 Remember to hydrate!</h4>
+              <p className="text-sm text-soft-charcoal/80 mb-4">Take a sip of water between movements</p>
+              <h4 className="font-semibold text-soft-charcoal mb-3">Gentle Movement Ideas:</h4>
+              <div className="grid grid-cols-2 gap-2 text-sm text-soft-charcoal/80">
+                {focusExercises.movement.activities.map((activity, index) => (
+                  <div key={index} className="flex items-center space-x-2">
+                    <span className="w-1.5 h-1.5 bg-mint rounded-full"></span>
+                    <span>{activity}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeSession === "sleep-prep" && motivationalQuote && (
+            <div className="mb-6 p-6 bg-gradient-to-r from-lavender/10 to-pink-soft/10 rounded-2xl border border-lavender/20 text-center">
+              <div className="text-lg text-soft-charcoal font-medium leading-relaxed">
+                {motivationalQuote}
+              </div>
+            </div>
+          )}
 
           {/* Breathing Animation */}
           <div className="flex justify-center mb-8">
