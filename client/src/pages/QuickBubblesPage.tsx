@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Plus, X, Edit3 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import type { ThoughtBubble } from "@shared/schema";
 
 const QuickBubblesPage = () => {
@@ -11,6 +12,7 @@ const QuickBubblesPage = () => {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editingContent, setEditingContent] = useState("");
   const queryClient = useQueryClient();
+  const { toast } = useToast();
 
   const bubbleColors = [
     { name: "sage", bg: "hsl(163, 55%, 68%)", light: "hsl(163, 55%, 85%)" },
@@ -41,37 +43,77 @@ const QuickBubblesPage = () => {
   const createBubble = useMutation({
     mutationFn: async (content: string) => {
       const randomColor = bubbleColors[Math.floor(Math.random() * bubbleColors.length)];
-      return apiRequest("/api/thought-bubbles", "POST", { content, color: randomColor.name });
+      return apiRequest("POST", "/api/thought-bubbles", { content, color: randomColor.name });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/thought-bubbles"] });
       setNewBubbleContent("");
+      toast({
+        title: "Bubble created!",
+        description: "Your thought has been saved.",
+      });
+    },
+    onError: (error) => {
+      console.error("Error creating bubble:", error);
+      toast({
+        title: "Oops!",
+        description: "Couldn't create bubble. Please try again.",
+        variant: "destructive",
+      });
     },
   });
 
   const updateBubble = useMutation({
     mutationFn: async ({ id, content }: { id: number; content: string }) => {
-      return apiRequest(`/api/thought-bubbles/${id}`, "PATCH", { content });
+      return apiRequest("PATCH", `/api/thought-bubbles/${id}`, { content });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/thought-bubbles"] });
       setEditingId(null);
       setEditingContent("");
+      toast({
+        title: "Bubble updated!",
+        description: "Your thought has been saved.",
+      });
+    },
+    onError: (error) => {
+      console.error("Error updating bubble:", error);
+      toast({
+        title: "Oops!",
+        description: "Couldn't update bubble. Please try again.",
+        variant: "destructive",
+      });
     },
   });
 
   const deleteBubble = useMutation({
     mutationFn: async (id: number) => {
-      return apiRequest(`/api/thought-bubbles/${id}`, "DELETE");
+      return apiRequest("DELETE", `/api/thought-bubbles/${id}`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/thought-bubbles"] });
+      toast({
+        title: "Bubble deleted!",
+        description: "Your thought has been removed.",
+      });
+    },
+    onError: (error) => {
+      console.error("Error deleting bubble:", error);
+      toast({
+        title: "Oops!",
+        description: "Couldn't delete bubble. Please try again.",
+        variant: "destructive",
+      });
     },
   });
 
   const handleCreateBubble = () => {
     if (newBubbleContent.trim()) {
-      createBubble.mutate(newBubbleContent.trim());
+      try {
+        createBubble.mutate(newBubbleContent.trim());
+      } catch (error) {
+        console.error("Error in handleCreateBubble:", error);
+      }
     }
   };
 
