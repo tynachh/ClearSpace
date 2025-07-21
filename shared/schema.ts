@@ -47,9 +47,30 @@ export const wellness = pgTable("wellness", {
   id: serial("id").primaryKey(),
   userId: integer("user_id").notNull(),
   water: integer("water").notNull().default(0),
+  waterGoal: integer("water_goal").notNull().default(8),
   exercise: integer("exercise").notNull().default(0),
   sleep: integer("sleep").notNull().default(0),
+  bedtime: text("bedtime"),
+  wakeTime: text("wake_time"),
+  date: text("date").notNull(),
+});
+
+export const thoughtBubbles = pgTable("thought_bubbles", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  content: text("content").notNull(),
+  color: text("color").notNull().default("sage"),
   date: timestamp("date").notNull().defaultNow(),
+});
+
+export const scheduleEvents = pgTable("schedule_events", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  title: text("title").notNull(),
+  description: text("description"),
+  time: text("time").notNull(),
+  date: text("date").notNull(),
+  color: text("color").notNull().default("sage"),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({
@@ -84,7 +105,17 @@ export const insertTaskSchema = createInsertSchema(tasks).omit({
 export const insertWellnessSchema = createInsertSchema(wellness).omit({
   id: true,
   userId: true,
+});
+
+export const insertThoughtBubbleSchema = createInsertSchema(thoughtBubbles).omit({
+  id: true,
+  userId: true,
   date: true,
+});
+
+export const insertScheduleEventSchema = createInsertSchema(scheduleEvents).omit({
+  id: true,
+  userId: true,
 });
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -99,3 +130,7 @@ export type Task = typeof tasks.$inferSelect;
 export type InsertTask = z.infer<typeof insertTaskSchema>;
 export type Wellness = typeof wellness.$inferSelect;
 export type InsertWellness = z.infer<typeof insertWellnessSchema>;
+export type ThoughtBubble = typeof thoughtBubbles.$inferSelect;
+export type InsertThoughtBubble = z.infer<typeof insertThoughtBubbleSchema>;
+export type ScheduleEvent = typeof scheduleEvents.$inferSelect;
+export type InsertScheduleEvent = z.infer<typeof insertScheduleEventSchema>;

@@ -15,6 +15,7 @@ const Navigation = () => {
     { path: "/meditation", label: "Meditate" },
     { path: "/balance", label: "Balance" },
     { path: "/planner", label: "Planner" },
+    { path: "/bubbles", label: "Quick Bubbles" },
   ];
 
   const toggleMobileMenu = () => {

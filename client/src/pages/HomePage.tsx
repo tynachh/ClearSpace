@@ -12,24 +12,40 @@ import {
 } from "lucide-react";
 
 const HomePage = () => {
+  // Daily motivational quotes
+  const dailyQuotes = [
+    "Every small step forward is progress worth celebrating ✨",
+    "Your thoughts are just thoughts - you get to choose which ones to believe 💜",
+    "Today is a fresh start, and you've got this 🌱",
+    "Remember: it's okay to not be okay sometimes 🤗",
+    "You're braver than you believe and stronger than you feel 💪",
+    "Growth happens outside your comfort zone 🌟",
+    "Your mental health matters more than your grades 💙"
+  ];
+
+  const getDailyQuote = () => {
+    const day = new Date().getDate();
+    return dailyQuotes[day % dailyQuotes.length];
+  };
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative overflow-hidden py-20 px-4">
         <div className="max-w-6xl mx-auto text-center">
-          {/* Floating decorative elements - Testing with solid colors */}
-          <div className="absolute top-20 left-10 w-16 h-16 rounded-full animate-float" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.4}}></div>
-          <div className="absolute top-32 right-16 w-12 h-12 rounded-full animate-float" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.5, animationDelay: '1s'}}></div>
-          <div className="absolute bottom-20 left-20 w-20 h-20 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 78%, 85%)', opacity: 0.4, animationDelay: '2s'}}></div>
-          <div className="absolute top-40 right-32 w-8 h-8 rounded-full animate-float" style={{backgroundColor: 'hsl(195, 100%, 51%)', opacity: 0.35, animationDelay: '0.5s'}}></div>
-          <div className="absolute bottom-32 right-12 w-14 h-14 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 55%, 68%)', opacity: 0.35, animationDelay: '1.5s'}}></div>
-          <div className="absolute top-60 left-32 w-10 h-10 rounded-full animate-float" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.45, animationDelay: '2.5s'}}></div>
-          <div className="absolute bottom-40 left-40 w-6 h-6 rounded-full animate-float" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.6, animationDelay: '3s'}}></div>
-          <div className="absolute top-80 right-40 w-18 h-18 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 78%, 85%)', opacity: 0.5, animationDelay: '0.8s'}}></div>
+          {/* Floating decorative elements - Positioned to avoid overlap */}
+          <div className="absolute top-4 left-4 w-12 h-12 rounded-full animate-float" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.4}}></div>
+          <div className="absolute top-8 right-8 w-8 h-8 rounded-full animate-float" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.5, animationDelay: '1s'}}></div>
+          <div className="absolute bottom-4 left-8 w-16 h-16 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 78%, 85%)', opacity: 0.4, animationDelay: '2s'}}></div>
+          <div className="absolute top-20 right-20 w-6 h-6 rounded-full animate-float" style={{backgroundColor: 'hsl(195, 100%, 51%)', opacity: 0.35, animationDelay: '0.5s'}}></div>
+          <div className="absolute bottom-8 right-4 w-10 h-10 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 55%, 68%)', opacity: 0.35, animationDelay: '1.5s'}}></div>
+          <div className="absolute top-40 left-2 w-8 h-8 rounded-full animate-float" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.45, animationDelay: '2.5s'}}></div>
+          <div className="absolute bottom-20 left-12 w-4 h-4 rounded-full animate-float" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.6, animationDelay: '3s'}}></div>
+          <div className="absolute top-12 right-32 w-14 h-14 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 78%, 85%)', opacity: 0.5, animationDelay: '0.8s'}}></div>
           {/* Small sparkly circles */}
-          <div className="absolute top-36 left-16 w-3 h-3 rounded-full animate-sparkle" style={{backgroundColor: 'hsl(195, 100%, 51%)', opacity: 0.6, animationDelay: '1.2s'}}></div>
-          <div className="absolute bottom-60 right-20 w-4 h-4 rounded-full animate-sparkle" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.7, animationDelay: '2.3s'}}></div>
-          <div className="absolute top-72 left-48 w-2 h-2 rounded-full animate-sparkle" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.8, animationDelay: '0.7s'}}></div>
+          <div className="absolute top-32 left-6 w-3 h-3 rounded-full animate-sparkle" style={{backgroundColor: 'hsl(195, 100%, 51%)', opacity: 0.6, animationDelay: '1.2s'}}></div>
+          <div className="absolute bottom-12 right-12 w-4 h-4 rounded-full animate-sparkle" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.7, animationDelay: '2.3s'}}></div>
+          <div className="absolute top-24 left-20 w-2 h-2 rounded-full animate-sparkle" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.8, animationDelay: '0.7s'}}></div>
           
           <div className="relative z-10">
             <h1 className="text-4xl md:text-6xl font-bold text-soft-charcoal mb-6 leading-tight">
@@ -160,6 +176,19 @@ const HomePage = () => {
                   Begin Your Journey
                 </Button>
               </Link>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Daily Quote */}
+      <section className="pb-16 px-4">
+        <div className="max-w-2xl mx-auto text-center">
+          <Card className="bg-gradient-to-r from-pink-soft/10 to-lavender/10 rounded-3xl border border-pink-soft/20">
+            <CardContent className="p-6">
+              <p className="text-soft-charcoal/80 italic text-lg">
+                {getDailyQuote()}
+              </p>
             </CardContent>
           </Card>
         </div>

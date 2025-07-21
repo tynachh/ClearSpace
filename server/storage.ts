@@ -1,9 +1,26 @@
 import { 
-  users, moodEntries, journalEntries, balanceEntries, tasks, wellness,
-  type User, type InsertUser, type MoodEntry, type InsertMoodEntry,
-  type JournalEntry, type InsertJournalEntry, type BalanceEntry, type InsertBalanceEntry,
-  type Task, type InsertTask, type Wellness, type InsertWellness
+  thoughtBubbles,
+  scheduleEvents,
+  type User, 
+  type InsertUser, 
+  type MoodEntry, 
+  type InsertMoodEntry,
+  type JournalEntry, 
+  type InsertJournalEntry, 
+  type BalanceEntry, 
+  type InsertBalanceEntry,
+  type Task, 
+  type InsertTask, 
+  type Wellness, 
+  type InsertWellness,
+  type ThoughtBubble,
+  type InsertThoughtBubble,
+  type ScheduleEvent,
+  type InsertScheduleEvent
 } from "@shared/schema";
+import { db } from "./db";
+import { eq, and } from "drizzle-orm";
+import * as schema from "@shared/schema";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -26,174 +43,167 @@ export interface IStorage {
   createTask(userId: number, task: InsertTask): Promise<Task>;
   getTasks(userId: number): Promise<Task[]>;
   updateTask(id: number, updates: Partial<Task>): Promise<Task | undefined>;
+  deleteTask(id: number): Promise<void>;
   
   // Wellness
   createWellnessEntry(userId: number, wellness: InsertWellness): Promise<Wellness>;
   getWellnessEntries(userId: number): Promise<Wellness[]>;
   getTodaysWellness(userId: number): Promise<Wellness | undefined>;
+  updateWellness(userId: number, date: string, updates: Partial<InsertWellness>): Promise<Wellness>;
+
+  // Thought Bubbles
+  getThoughtBubbles(userId: number): Promise<ThoughtBubble[]>;
+  createThoughtBubble(userId: number, bubble: InsertThoughtBubble): Promise<ThoughtBubble>;
+  updateThoughtBubble(id: number, updates: Partial<ThoughtBubble>): Promise<ThoughtBubble>;
+  deleteThoughtBubble(id: number): Promise<void>;
+
+  // Schedule Events
+  getScheduleEvents(userId: number, date: string): Promise<ScheduleEvent[]>;
+  createScheduleEvent(userId: number, event: InsertScheduleEvent): Promise<ScheduleEvent>;
+  updateScheduleEvent(id: number, updates: Partial<ScheduleEvent>): Promise<ScheduleEvent>;
+  deleteScheduleEvent(id: number): Promise<void>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<number, User>;
-  private moodEntries: Map<number, MoodEntry>;
-  private journalEntries: Map<number, JournalEntry>;
-  private balanceEntries: Map<number, BalanceEntry>;
-  private tasks: Map<number, Task>;
-  private wellness: Map<number, Wellness>;
-  private currentId: { [key: string]: number };
-
-  constructor() {
-    this.users = new Map();
-    this.moodEntries = new Map();
-    this.journalEntries = new Map();
-    this.balanceEntries = new Map();
-    this.tasks = new Map();
-    this.wellness = new Map();
-    this.currentId = {
-      users: 1,
-      moodEntries: 1,
-      journalEntries: 1,
-      balanceEntries: 1,
-      tasks: 1,
-      wellness: 1,
-    };
-  }
-
+export class DatabaseStorage implements IStorage {
   async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(schema.users).where(eq(schema.users.id, id));
+    return user || undefined;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const [user] = await db.select().from(schema.users).where(eq(schema.users.username, username));
+    return user || undefined;
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = this.currentId.users++;
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async createUser(user: InsertUser): Promise<User> {
+    const [newUser] = await db.insert(schema.users).values(user).returning();
+    return newUser;
   }
 
   async createMoodEntry(userId: number, entry: InsertMoodEntry): Promise<MoodEntry> {
-    const id = this.currentId.moodEntries++;
-    const moodEntry: MoodEntry = { 
-      ...entry, 
-      id, 
-      userId, 
-      date: new Date() 
-    };
-    this.moodEntries.set(id, moodEntry);
-    return moodEntry;
+    const [newEntry] = await db.insert(schema.moodEntries).values({ ...entry, userId }).returning();
+    return newEntry;
   }
 
   async getMoodEntries(userId: number): Promise<MoodEntry[]> {
-    return Array.from(this.moodEntries.values())
-      .filter(entry => entry.userId === userId)
-      .sort((a, b) => b.date.getTime() - a.date.getTime());
+    return await db.select().from(schema.moodEntries).where(eq(schema.moodEntries.userId, userId));
   }
 
   async createJournalEntry(userId: number, entry: InsertJournalEntry): Promise<JournalEntry> {
-    const id = this.currentId.journalEntries++;
-    const journalEntry: JournalEntry = { 
-      ...entry,
-      title: entry.title || null,
-      id, 
-      userId, 
-      date: new Date() 
-    };
-    this.journalEntries.set(id, journalEntry);
-    return journalEntry;
+    const [newEntry] = await db.insert(schema.journalEntries).values({ ...entry, userId }).returning();
+    return newEntry;
   }
 
   async getJournalEntries(userId: number): Promise<JournalEntry[]> {
-    return Array.from(this.journalEntries.values())
-      .filter(entry => entry.userId === userId)
-      .sort((a, b) => b.date.getTime() - a.date.getTime());
+    return await db.select().from(schema.journalEntries).where(eq(schema.journalEntries.userId, userId));
   }
 
   async createBalanceEntry(userId: number, entry: InsertBalanceEntry): Promise<BalanceEntry> {
-    const id = this.currentId.balanceEntries++;
-    const balanceEntry: BalanceEntry = { 
-      ...entry, 
-      id, 
-      userId, 
-      date: new Date() 
-    };
-    this.balanceEntries.set(id, balanceEntry);
-    return balanceEntry;
+    const [newEntry] = await db.insert(schema.balanceEntries).values({ ...entry, userId }).returning();
+    return newEntry;
   }
 
   async getBalanceEntries(userId: number): Promise<BalanceEntry[]> {
-    return Array.from(this.balanceEntries.values())
-      .filter(entry => entry.userId === userId)
-      .sort((a, b) => b.date.getTime() - a.date.getTime());
+    return await db.select().from(schema.balanceEntries).where(eq(schema.balanceEntries.userId, userId));
   }
 
   async createTask(userId: number, task: InsertTask): Promise<Task> {
-    const id = this.currentId.tasks++;
-    const newTask: Task = { 
-      ...task,
-      completed: task.completed || false,
-      priority: task.priority || "medium",
-      id, 
-      userId, 
-      date: new Date() 
-    };
-    this.tasks.set(id, newTask);
+    const [newTask] = await db.insert(schema.tasks).values({ ...task, userId }).returning();
     return newTask;
   }
 
   async getTasks(userId: number): Promise<Task[]> {
-    return Array.from(this.tasks.values())
-      .filter(task => task.userId === userId)
-      .sort((a, b) => b.date.getTime() - a.date.getTime());
+    return await db.select().from(schema.tasks).where(eq(schema.tasks.userId, userId));
   }
 
   async updateTask(id: number, updates: Partial<Task>): Promise<Task | undefined> {
-    const task = this.tasks.get(id);
-    if (!task) return undefined;
-    
-    const updatedTask = { ...task, ...updates };
-    this.tasks.set(id, updatedTask);
+    const [updatedTask] = await db.update(schema.tasks)
+      .set(updates)
+      .where(eq(schema.tasks.id, id))
+      .returning();
     return updatedTask;
   }
 
+  async deleteTask(id: number): Promise<void> {
+    await db.delete(schema.tasks).where(eq(schema.tasks.id, id));
+  }
+
   async createWellnessEntry(userId: number, wellness: InsertWellness): Promise<Wellness> {
-    const id = this.currentId.wellness++;
-    const wellnessEntry: Wellness = { 
-      ...wellness,
-      water: wellness.water || 0,
-      exercise: wellness.exercise || 0,
-      sleep: wellness.sleep || 0,
-      id, 
-      userId, 
-      date: new Date() 
-    };
-    this.wellness.set(id, wellnessEntry);
-    return wellnessEntry;
+    const [newEntry] = await db.insert(schema.wellness).values({ ...wellness, userId }).returning();
+    return newEntry;
   }
 
   async getWellnessEntries(userId: number): Promise<Wellness[]> {
-    return Array.from(this.wellness.values())
-      .filter(entry => entry.userId === userId)
-      .sort((a, b) => b.date.getTime() - a.date.getTime());
+    return await db.select().from(schema.wellness).where(eq(schema.wellness.userId, userId));
   }
 
   async getTodaysWellness(userId: number): Promise<Wellness | undefined> {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const tomorrow = new Date(today);
-    tomorrow.setDate(tomorrow.getDate() + 1);
+    const today = new Date().toISOString().split('T')[0];
+    const [wellness] = await db.select().from(schema.wellness)
+      .where(and(eq(schema.wellness.userId, userId), eq(schema.wellness.date, today)));
+    return wellness || undefined;
+  }
 
-    return Array.from(this.wellness.values())
-      .find(entry => 
-        entry.userId === userId && 
-        entry.date >= today && 
-        entry.date < tomorrow
-      );
+  async updateWellness(userId: number, date: string, updates: Partial<InsertWellness>): Promise<Wellness> {
+    const existing = await db.select().from(schema.wellness)
+      .where(and(eq(schema.wellness.userId, userId), eq(schema.wellness.date, date)));
+    
+    if (existing.length > 0) {
+      const [updated] = await db.update(schema.wellness)
+        .set(updates)
+        .where(and(eq(schema.wellness.userId, userId), eq(schema.wellness.date, date)))
+        .returning();
+      return updated;
+    } else {
+      const [newEntry] = await db.insert(schema.wellness)
+        .values({ ...updates, userId, date })
+        .returning();
+      return newEntry;
+    }
+  }
+
+  async getThoughtBubbles(userId: number): Promise<ThoughtBubble[]> {
+    return await db.select().from(schema.thoughtBubbles).where(eq(schema.thoughtBubbles.userId, userId));
+  }
+
+  async createThoughtBubble(userId: number, bubble: InsertThoughtBubble): Promise<ThoughtBubble> {
+    const [newBubble] = await db.insert(schema.thoughtBubbles).values({ ...bubble, userId }).returning();
+    return newBubble;
+  }
+
+  async updateThoughtBubble(id: number, updates: Partial<ThoughtBubble>): Promise<ThoughtBubble> {
+    const [updated] = await db.update(schema.thoughtBubbles)
+      .set(updates)
+      .where(eq(schema.thoughtBubbles.id, id))
+      .returning();
+    return updated;
+  }
+
+  async deleteThoughtBubble(id: number): Promise<void> {
+    await db.delete(schema.thoughtBubbles).where(eq(schema.thoughtBubbles.id, id));
+  }
+
+  async getScheduleEvents(userId: number, date: string): Promise<ScheduleEvent[]> {
+    return await db.select().from(schema.scheduleEvents)
+      .where(and(eq(schema.scheduleEvents.userId, userId), eq(schema.scheduleEvents.date, date)));
+  }
+
+  async createScheduleEvent(userId: number, event: InsertScheduleEvent): Promise<ScheduleEvent> {
+    const [newEvent] = await db.insert(schema.scheduleEvents).values({ ...event, userId }).returning();
+    return newEvent;
+  }
+
+  async updateScheduleEvent(id: number, updates: Partial<ScheduleEvent>): Promise<ScheduleEvent> {
+    const [updated] = await db.update(schema.scheduleEvents)
+      .set(updates)
+      .where(eq(schema.scheduleEvents.id, id))
+      .returning();
+    return updated;
+  }
+
+  async deleteScheduleEvent(id: number): Promise<void> {
+    await db.delete(schema.scheduleEvents).where(eq(schema.scheduleEvents.id, id));
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

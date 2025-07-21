@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertMoodEntrySchema, insertJournalEntrySchema, insertBalanceEntrySchema, insertTaskSchema, insertWellnessSchema } from "@shared/schema";
+import { insertMoodEntrySchema, insertJournalEntrySchema, insertBalanceEntrySchema, insertTaskSchema, insertWellnessSchema, insertThoughtBubbleSchema, insertScheduleEventSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Mock user ID for demo (in real app, this would come from authentication)
@@ -127,6 +127,110 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(entry);
     } catch (error) {
       res.status(400).json({ message: "Invalid wellness data" });
+    }
+  });
+
+  app.patch("/api/wellness", async (req, res) => {
+    try {
+      const { date, ...updates } = req.body;
+      const entry = await storage.updateWellness(DEMO_USER_ID, date || new Date().toISOString().split('T')[0], updates);
+      res.json(entry);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid wellness update data" });
+    }
+  });
+
+  // Tasks - Add delete route
+  app.delete("/api/tasks/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.deleteTask(id);
+      res.json({ success: true });
+    } catch (error) {
+      res.status(400).json({ message: "Failed to delete task" });
+    }
+  });
+
+  // Thought Bubbles
+  app.get("/api/thought-bubbles", async (req, res) => {
+    try {
+      const bubbles = await storage.getThoughtBubbles(DEMO_USER_ID);
+      res.json(bubbles);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch thought bubbles" });
+    }
+  });
+
+  app.post("/api/thought-bubbles", async (req, res) => {
+    try {
+      const validatedData = insertThoughtBubbleSchema.parse(req.body);
+      const bubble = await storage.createThoughtBubble(DEMO_USER_ID, validatedData);
+      res.json(bubble);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid thought bubble data" });
+    }
+  });
+
+  app.patch("/api/thought-bubbles/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const updates = req.body;
+      const bubble = await storage.updateThoughtBubble(id, updates);
+      res.json(bubble);
+    } catch (error) {
+      res.status(400).json({ message: "Failed to update thought bubble" });
+    }
+  });
+
+  app.delete("/api/thought-bubbles/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.deleteThoughtBubble(id);
+      res.json({ success: true });
+    } catch (error) {
+      res.status(400).json({ message: "Failed to delete thought bubble" });
+    }
+  });
+
+  // Schedule Events
+  app.get("/api/schedule-events", async (req, res) => {
+    try {
+      const date = req.query.date as string || new Date().toISOString().split('T')[0];
+      const events = await storage.getScheduleEvents(DEMO_USER_ID, date);
+      res.json(events);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch schedule events" });
+    }
+  });
+
+  app.post("/api/schedule-events", async (req, res) => {
+    try {
+      const validatedData = insertScheduleEventSchema.parse(req.body);
+      const event = await storage.createScheduleEvent(DEMO_USER_ID, validatedData);
+      res.json(event);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid schedule event data" });
+    }
+  });
+
+  app.patch("/api/schedule-events/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const updates = req.body;
+      const event = await storage.updateScheduleEvent(id, updates);
+      res.json(event);
+    } catch (error) {
+      res.status(400).json({ message: "Failed to update schedule event" });
+    }
+  });
+
+  app.delete("/api/schedule-events/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.deleteScheduleEvent(id);
+      res.json({ success: true });
+    } catch (error) {
+      res.status(400).json({ message: "Failed to delete schedule event" });
     }
   });
 
