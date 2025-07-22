@@ -124,7 +124,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/wellness/today", async (req, res) => {
     try {
       const todaysEntry = await storage.getTodaysWellness(DEMO_USER_ID);
-      res.json(todaysEntry || { water: 0, exercise: 0, sleep: 0 });
+      res.json(todaysEntry || { 
+        water: 0, 
+        exercise: 0, 
+        sleep: 0, 
+        waterGoal: 8, 
+        exerciseGoal: 30,
+        bedtime: "10:00 PM",
+        wakeTime: "7:00 AM"
+      });
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch today's wellness" });
     }

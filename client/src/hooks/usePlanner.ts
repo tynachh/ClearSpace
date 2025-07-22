@@ -12,6 +12,8 @@ export function usePlanner() {
 
   const wellness = useQuery<Wellness>({
     queryKey: ["/api/wellness/today"],
+    staleTime: 0, // Always fetch fresh data
+    gcTime: 0, // Don't cache
   });
 
   const scheduleEvents = useQuery<ScheduleEvent[]>({
@@ -100,9 +102,10 @@ export function usePlanner() {
       return response.json();
     },
     onSuccess: (data) => {
-      // Update cache immediately to show changes
+      // Force refresh of wellness data
       queryClient.setQueryData(["/api/wellness/today"], data);
-      queryClient.refetchQueries({ queryKey: ["/api/wellness/today"] });
+      queryClient.removeQueries({ queryKey: ["/api/wellness/today"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/wellness/today"] });
       queryClient.invalidateQueries({ queryKey: ["/api/balance"] });
     },
     onError: () => {

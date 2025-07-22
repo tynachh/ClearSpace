@@ -8,13 +8,13 @@ const BalancePage = () => {
 
   // Daily motivational quotes
   const dailyQuotes = [
-    "Balance isn't perfection - it's progress and self-compassion 💙",
-    "Small steps in all areas create lasting life harmony ✨",
-    "Your worth isn't measured by productivity alone 🌱",
-    "It's okay to prioritize different areas on different days 💜",
-    "Balance looks different for everyone - find what works for you 🤗",
-    "Self-care isn't selfish - it's necessary for everything else 💪",
-    "You're managing more than you realize - give yourself credit 🌟"
+    "Balance isn't perfection - it's progress and self-compassion",
+    "Small steps in all areas create lasting life harmony",
+    "Your worth isn't measured by productivity alone",
+    "It's okay to prioritize different areas on different days",
+    "Balance looks different for everyone - find what works for you",
+    "Self-care isn't selfish - it's necessary for everything else",
+    "You're managing more than you realize - give yourself credit"
   ];
 
   const getDailyQuote = () => {
@@ -83,12 +83,12 @@ const BalancePage = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12 relative">
-      {/* Floating decorative elements */}
-      <div className="absolute top-12 right-16 w-14 h-14 bg-sage/30 rounded-full animate-float"></div>
-      <div className="absolute top-40 left-12 w-10 h-10 bg-pink-soft/40 rounded-full animate-float" style={{animationDelay: '1s'}}></div>
-      <div className="absolute bottom-20 right-8 w-16 h-16 bg-lavender/35 rounded-full animate-float" style={{animationDelay: '2s'}}></div>
-      <div className="absolute top-64 right-32 w-8 h-8 bg-mint/45 rounded-full animate-float" style={{animationDelay: '0.5s'}}></div>
-      <div className="absolute bottom-40 left-20 w-12 h-12 bg-sky-custom/35 rounded-full animate-float" style={{animationDelay: '1.5s'}}></div>
+      {/* Floating decorative elements - repositioned to edges */}
+      <div className="absolute top-4 left-4 w-14 h-14 bg-sage/30 rounded-full animate-float pointer-events-none"></div>
+      <div className="absolute top-16 right-4 w-10 h-10 bg-pink-soft/40 rounded-full animate-float pointer-events-none" style={{animationDelay: '1s'}}></div>
+      <div className="absolute bottom-4 left-4 w-16 h-16 bg-lavender/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '2s'}}></div>
+      <div className="absolute top-32 right-8 w-8 h-8 bg-mint/45 rounded-full animate-float pointer-events-none" style={{animationDelay: '0.5s'}}></div>
+      <div className="absolute bottom-16 right-4 w-12 h-12 bg-sky-custom/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '1.5s'}}></div>
       <div className="text-center mb-12">
         <h1 className="text-3xl md:text-4xl font-bold text-soft-charcoal mb-4">Life Balance Tracker</h1>
         <p className="text-lg text-soft-charcoal/80">Visually track how you're balancing all areas of your life</p>
@@ -231,11 +231,27 @@ const BalancePage = () => {
 
       {/* Daily Quote */}
       <div className="text-center mt-16 mb-8">
-        <Card className="bg-gradient-to-r from-sage/10 to-mint/10 rounded-3xl border border-sage/20 inline-block">
-          <CardContent className="p-6">
-            <p className="text-soft-charcoal/80 italic text-lg">
-              {getDailyQuote()}
-            </p>
+        <Card className="bg-gradient-to-r from-sage/5 via-mint/10 to-lavender/10 rounded-3xl border border-sage/20 shadow-lg max-w-2xl mx-auto">
+          <CardContent className="p-8">
+            <div className="mb-4">
+              <div className="w-12 h-12 mx-auto bg-gradient-to-br from-sage to-mint rounded-full flex items-center justify-center mb-4">
+                <span className="text-white text-xl">⚖️</span>
+              </div>
+              <h3 className="text-lg font-semibold text-soft-charcoal/90 mb-3">Balance Wisdom</h3>
+            </div>
+            <blockquote className="text-soft-charcoal/80 italic text-xl leading-relaxed font-medium mb-4">
+              "{getDailyQuote()}"
+            </blockquote>
+            <div className="flex gap-2 justify-center">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-sage hover:text-sage-dark hover:bg-sage/10"
+                title="Add to favorites"
+              >
+                ♡ Save Quote
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>

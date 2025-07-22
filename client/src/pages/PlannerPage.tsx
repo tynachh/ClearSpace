@@ -40,13 +40,13 @@ const PlannerPage = () => {
 
   // Daily motivational quotes
   const dailyQuotes = [
-    "Planning isn't about perfection - it's about intention and self-care 💙",
-    "Your energy is precious - plan to protect and nurture it ✨",
-    "Small, mindful steps create sustainable progress 🌱",
-    "It's okay to adjust your plans as your needs change 💜",
-    "You don't have to do everything today - prioritize what matters most 🤗",
-    "Rest and breaks are productive parts of your plan 💪",
-    "You're capable of creating a day that serves your wellbeing 🌟"
+    "Planning isn't about perfection - it's about intention and self-care",
+    "Your energy is precious - plan to protect and nurture it",
+    "Small, mindful steps create sustainable progress", 
+    "It's okay to adjust your plans as your needs change",
+    "You don't have to do everything today - prioritize what matters most",
+    "Rest and breaks are productive parts of your plan",
+    "You're capable of creating a day that serves your wellbeing"
   ];
 
   const getDailyQuote = () => {

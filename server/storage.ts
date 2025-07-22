@@ -144,7 +144,8 @@ export class DatabaseStorage implements IStorage {
   async getTodaysWellness(userId: number): Promise<Wellness | undefined> {
     const today = new Date().toISOString().split('T')[0];
     const [wellness] = await db.select().from(schema.wellness)
-      .where(and(eq(schema.wellness.userId, userId), eq(schema.wellness.date, today)));
+      .where(and(eq(schema.wellness.userId, userId), eq(schema.wellness.date, today)))
+      .orderBy(schema.wellness.id);
     return wellness || undefined;
   }
 

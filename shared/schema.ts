@@ -1,4 +1,5 @@
-import { pgTable, text, serial, integer, boolean, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, date } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -120,7 +121,26 @@ export const insertScheduleEventSchema = createInsertSchema(scheduleEvents).omit
   userId: true,
 });
 
+export const favoriteQuotes = pgTable("favorite_quotes", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id),
+  quote: text("quote").notNull(),
+  source: text("source"),
+  dateAdded: date("date_added").default(sql`CURRENT_DATE`),
+});
+
+export const insertFavoriteQuoteSchema = createInsertSchema(favoriteQuotes, {
+  quote: z.string().min(1),
+  source: z.string().optional(),
+}).omit({
+  id: true,
+  userId: true,
+  dateAdded: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
+export type FavoriteQuote = typeof favoriteQuotes.$inferSelect;
+export type InsertFavoriteQuote = z.infer<typeof insertFavoriteQuoteSchema>;
 export type User = typeof users.$inferSelect;
 export type MoodEntry = typeof moodEntries.$inferSelect;
 export type InsertMoodEntry = z.infer<typeof insertMoodEntrySchema>;

@@ -66,13 +66,13 @@ const MoodCheckPage = () => {
 
   // Daily motivational quotes
   const dailyQuotes = [
-    "It's okay to not be okay - your feelings are valid 💙",
-    "You're doing better than you think you are ✨",
-    "Small progress is still progress - be proud of yourself 🌱",
-    "Your mood right now is temporary - this too shall pass 💜",
-    "Taking time to check in with yourself is self-care 🤗",
-    "You have the strength to handle whatever today brings 💪",
-    "Your mental health matters more than anything else 🌟"
+    "It's okay to not be okay - your feelings are valid",
+    "You're doing better than you think you are",
+    "Small progress is still progress - be proud of yourself",
+    "Your mood right now is temporary - this too shall pass",
+    "Taking time to check in with yourself is self-care",
+    "You have the strength to handle whatever today brings",
+    "Your mental health matters more than anything else"
   ];
 
   const getDailyQuote = () => {
@@ -94,12 +94,12 @@ const MoodCheckPage = () => {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 relative">
-      {/* Floating decorative elements */}
-      <div className="absolute top-10 right-8 w-12 h-12 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 55%, 68%)', opacity: 0.3}}></div>
-      <div className="absolute top-32 left-6 w-8 h-8 rounded-full animate-float" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.4, animationDelay: '1s'}}></div>
-      <div className="absolute bottom-20 right-16 w-16 h-16 rounded-full animate-float" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.35, animationDelay: '2s'}}></div>
-      <div className="absolute top-60 right-32 w-10 h-10 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 78%, 85%)', opacity: 0.45, animationDelay: '0.5s'}}></div>
-      <div className="absolute bottom-40 left-12 w-14 h-14 rounded-full animate-float" style={{backgroundColor: 'hsl(195, 100%, 51%)', opacity: 0.3, animationDelay: '1.5s'}}></div>
+      {/* Floating decorative elements - edge positioned */}
+      <div className="absolute top-4 left-4 w-12 h-12 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(163, 55%, 68%)', opacity: 0.3}}></div>
+      <div className="absolute top-16 right-4 w-8 h-8 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.4, animationDelay: '1s'}}></div>
+      <div className="absolute bottom-4 left-4 w-16 h-16 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.35, animationDelay: '2s'}}></div>
+      <div className="absolute top-32 right-8 w-10 h-10 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(163, 78%, 85%)', opacity: 0.45, animationDelay: '0.5s'}}></div>
+      <div className="absolute bottom-16 right-4 w-14 h-14 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(195, 100%, 51%)', opacity: 0.3, animationDelay: '1.5s'}}></div>
       <div className="text-center mb-12">
         <h1 className="text-3xl md:text-4xl font-bold text-soft-charcoal mb-4">How are you feeling today?</h1>
         <p className="text-lg text-soft-charcoal/80">Let's check in with your mood and create a day that works for you</p>

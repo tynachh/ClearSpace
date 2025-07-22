@@ -27,7 +27,13 @@ const QuickBubblesPage = () => {
     { name: "yellow", bg: "hsl(48, 89%, 76%)", light: "hsl(48, 89%, 88%)" },
     { name: "orange", bg: "hsl(25, 85%, 75%)", light: "hsl(25, 85%, 88%)" },
     { name: "cyan", bg: "hsl(188, 78%, 72%)", light: "hsl(188, 78%, 86%)" },
-    { name: "indigo", bg: "hsl(239, 84%, 80%)", light: "hsl(239, 84%, 90%)" }
+    { name: "indigo", bg: "hsl(239, 84%, 80%)", light: "hsl(239, 84%, 90%)" },
+    { name: "coral", bg: "hsl(16, 85%, 78%)", light: "hsl(16, 85%, 88%)" },
+    { name: "peach", bg: "hsl(28, 75%, 80%)", light: "hsl(28, 75%, 90%)" },
+    { name: "lime", bg: "hsl(75, 70%, 75%)", light: "hsl(75, 70%, 87%)" },
+    { name: "aqua", bg: "hsl(180, 85%, 70%)", light: "hsl(180, 85%, 85%)" },
+    { name: "magenta", bg: "hsl(300, 75%, 80%)", light: "hsl(300, 75%, 90%)" },
+    { name: "gold", bg: "hsl(50, 80%, 75%)", light: "hsl(50, 80%, 88%)" }
   ];
 
   // Daily motivational quotes
@@ -251,12 +257,16 @@ const QuickBubblesPage = () => {
             return (
               <div
                 key={bubble.id}
-                className={`group absolute rounded-full border shadow-lg transition-all duration-200 hover:shadow-xl cursor-pointer flex items-center justify-center animate-float ${bubbleSize} ${position}`}
+                className={`group absolute rounded-full border shadow-lg transition-all duration-200 hover:shadow-xl cursor-move flex items-center justify-center animate-float ${bubbleSize} ${position}`}
                 style={{
                   backgroundColor: colorInfo.light,
                   borderColor: colorInfo.bg,
                   borderWidth: '3px',
                   animationDelay: `${index * 0.3}s`
+                }}
+                draggable
+                onDragStart={(e) => {
+                  e.dataTransfer.setData("text/plain", bubble.id.toString());
                 }}
               >
                 <div className="absolute inset-2 flex flex-col items-center justify-center text-center overflow-hidden">
