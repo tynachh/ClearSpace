@@ -20,7 +20,14 @@ const QuickBubblesPage = () => {
     { name: "pink-soft", bg: "hsl(326, 78%, 83%)", light: "hsl(326, 78%, 90%)" },
     { name: "lavender", bg: "hsl(280, 90%, 86%)", light: "hsl(280, 90%, 92%)" },
     { name: "mint", bg: "hsl(163, 78%, 85%)", light: "hsl(163, 78%, 92%)" },
-    { name: "sky-custom", bg: "hsl(195, 100%, 51%)", light: "hsl(195, 100%, 75%)" }
+    { name: "sky-custom", bg: "hsl(195, 100%, 51%)", light: "hsl(195, 100%, 75%)" },
+    { name: "purple", bg: "hsl(280, 67%, 75%)", light: "hsl(280, 67%, 88%)" },
+    { name: "teal", bg: "hsl(178, 54%, 70%)", light: "hsl(178, 54%, 85%)" },
+    { name: "rose", bg: "hsl(330, 70%, 80%)", light: "hsl(330, 70%, 90%)" },
+    { name: "yellow", bg: "hsl(48, 89%, 76%)", light: "hsl(48, 89%, 88%)" },
+    { name: "orange", bg: "hsl(25, 85%, 75%)", light: "hsl(25, 85%, 88%)" },
+    { name: "cyan", bg: "hsl(188, 78%, 72%)", light: "hsl(188, 78%, 86%)" },
+    { name: "indigo", bg: "hsl(239, 84%, 80%)", light: "hsl(239, 84%, 90%)" }
   ];
 
   // Daily motivational quotes
@@ -140,11 +147,22 @@ const QuickBubblesPage = () => {
 
   const getBubbleSize = (priority: string) => {
     switch (priority) {
-      case "high": return "w-32 h-32 text-sm";
-      case "medium": return "w-24 h-24 text-xs";
-      case "low": return "w-16 h-16 text-xs";
-      default: return "w-24 h-24 text-xs";
+      case "high": return "w-40 h-40 text-sm";
+      case "medium": return "w-32 h-32 text-xs";
+      case "low": return "w-24 h-24 text-xs";
+      default: return "w-32 h-32 text-xs";
     }
+  };
+
+  const getBubblePosition = (index: number) => {
+    const positions = [
+      "top-16 left-12", "top-28 right-16", "top-44 left-1/4", "top-20 right-1/3",
+      "bottom-20 left-20", "bottom-32 right-12", "bottom-16 left-1/3", "bottom-28 right-1/4",
+      "top-52 left-1/2", "top-36 right-20", "bottom-36 left-1/2", "top-24 left-2/3",
+      "bottom-20 right-1/3", "top-32 right-1/2", "bottom-24 left-1/5", "top-48 right-1/5",
+      "bottom-40 left-2/3", "top-60 left-16", "bottom-44 right-24", "top-40 left-3/4"
+    ];
+    return positions[index % positions.length];
   };
 
   return (
@@ -225,18 +243,20 @@ const QuickBubblesPage = () => {
           <div className="text-sm text-soft-charcoal/50">Perfect for quick notes, reminders, or random thoughts</div>
         </div>
       ) : (
-        <div className="flex flex-wrap gap-6 justify-center mb-8">
-          {thoughtBubbles.map((bubble) => {
+        <div className="relative min-h-[600px] mb-8">
+          {thoughtBubbles.map((bubble, index) => {
             const colorInfo = getColorForBubble(bubble.color);
             const bubbleSize = getBubbleSize(bubble.priority || "medium");
+            const position = getBubblePosition(index);
             return (
               <div
                 key={bubble.id}
-                className={`relative rounded-full border shadow-lg transition-all duration-200 hover:shadow-xl cursor-pointer flex items-center justify-center ${bubbleSize}`}
+                className={`absolute rounded-full border shadow-lg transition-all duration-200 hover:shadow-xl cursor-pointer flex items-center justify-center animate-float ${bubbleSize} ${position}`}
                 style={{
                   backgroundColor: colorInfo.light,
                   borderColor: colorInfo.bg,
-                  borderWidth: '3px'
+                  borderWidth: '3px',
+                  animationDelay: `${index * 0.3}s`
                 }}
               >
                 <div className="absolute inset-2 flex flex-col items-center justify-center text-center overflow-hidden">

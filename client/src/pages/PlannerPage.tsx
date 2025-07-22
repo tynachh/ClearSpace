@@ -166,6 +166,7 @@ const PlannerPage = () => {
       [field]: value,
       date: today
     });
+    setWellnessEditing(null);
   };
 
   const currentWater = wellness.data?.water || 0;
@@ -185,13 +186,17 @@ const PlannerPage = () => {
       <div className="absolute top-56 right-24 w-8 h-8 bg-sage/40 rounded-full animate-float" style={{animationDelay: '0.5s'}}></div>
       <div className="absolute bottom-40 right-8 w-14 h-14 bg-sky-custom/35 rounded-full animate-float" style={{animationDelay: '1.5s'}}></div>
       
-      {/* Additional animated bubbles for better aesthetic */}
-      <div className="absolute top-20 left-1/4 w-6 h-6 bg-mint/30 rounded-full animate-float" style={{animationDelay: '3s'}}></div>
-      <div className="absolute top-80 right-1/3 w-20 h-20 bg-lavender/20 rounded-full animate-float" style={{animationDelay: '4s'}}></div>
-      <div className="absolute bottom-60 left-1/3 w-12 h-12 bg-pink-soft/30 rounded-full animate-float" style={{animationDelay: '2.5s'}}></div>
-      <div className="absolute top-40 left-1/2 w-4 h-4 bg-sky-custom/50 rounded-full animate-float" style={{animationDelay: '1.8s'}}></div>
-      <div className="absolute bottom-80 right-1/4 w-8 h-8 bg-sage/35 rounded-full animate-float" style={{animationDelay: '3.2s'}}></div>
-      <div className="absolute top-96 left-20 w-18 h-18 bg-mint/25 rounded-full animate-float" style={{animationDelay: '4.5s'}}></div>
+      {/* Additional colorful animated bubbles */}
+      <div className="absolute top-20 left-1/4 w-6 h-6 bg-purple-400/30 rounded-full animate-float" style={{animationDelay: '3s'}}></div>
+      <div className="absolute top-80 right-1/3 w-20 h-20 bg-teal-300/25 rounded-full animate-float" style={{animationDelay: '4s'}}></div>
+      <div className="absolute bottom-60 left-1/3 w-12 h-12 bg-yellow-300/35 rounded-full animate-float" style={{animationDelay: '2.5s'}}></div>
+      <div className="absolute top-40 left-1/2 w-4 h-4 bg-rose-300/40 rounded-full animate-float" style={{animationDelay: '1.8s'}}></div>
+      <div className="absolute bottom-80 right-1/4 w-8 h-8 bg-indigo-300/35 rounded-full animate-float" style={{animationDelay: '3.2s'}}></div>
+      <div className="absolute top-96 left-20 w-18 h-18 bg-emerald-300/25 rounded-full animate-float" style={{animationDelay: '4.5s'}}></div>
+      <div className="absolute top-64 right-16 w-14 h-14 bg-orange-300/30 rounded-full animate-float" style={{animationDelay: '5s'}}></div>
+      <div className="absolute bottom-32 left-1/2 w-7 h-7 bg-cyan-300/35 rounded-full animate-float" style={{animationDelay: '2.8s'}}></div>
+      <div className="absolute top-28 right-1/3 w-9 h-9 bg-fuchsia-300/30 rounded-full animate-float" style={{animationDelay: '3.7s'}}></div>
+      <div className="absolute bottom-48 right-32 w-11 h-11 bg-lime-300/25 rounded-full animate-float" style={{animationDelay: '4.2s'}}></div>
       <div className="text-center mb-12">
         <h1 className="text-3xl md:text-4xl font-bold text-soft-charcoal mb-4">Your Personal Planner</h1>
         <p className="text-lg text-soft-charcoal/80">Plan your day with intention and track your wellness goals</p>

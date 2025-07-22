@@ -99,8 +99,11 @@ export function usePlanner() {
       const response = await apiRequest("PATCH", "/api/wellness", updates);
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      // Update cache immediately to show changes
+      queryClient.setQueryData(["/api/wellness/today"], data);
       queryClient.invalidateQueries({ queryKey: ["/api/wellness/today"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/balance"] });
     },
     onError: () => {
       toast({
