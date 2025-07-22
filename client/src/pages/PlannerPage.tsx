@@ -5,6 +5,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { usePlanner } from "@/hooks/usePlanner";
+import { useFavoriteQuotes } from "@/hooks/useFavoriteQuotes";
 import { format } from "date-fns";
 import { Plus, Play, RotateCcw, Heart, Pause, Edit2, Save, X, Trash2, Clock, Calendar, Droplets } from "lucide-react";
 
@@ -37,6 +38,8 @@ const PlannerPage = () => {
     updateScheduleEvent,
     deleteScheduleEvent
   } = usePlanner();
+
+  const { saveFavoriteQuote } = useFavoriteQuotes();
 
   // Daily motivational quotes
   const dailyQuotes = [
@@ -166,7 +169,6 @@ const PlannerPage = () => {
       [field]: value,
       date: today
     });
-    setWellnessEditing(null);
   };
 
   const currentWater = wellness.data?.water || 0;
@@ -178,22 +180,24 @@ const PlannerPage = () => {
   const wakeTime = wellness.data?.wakeTime || "7:00 AM";
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-12 relative overflow-hidden">
-      {/* Enhanced Floating decorative elements - positioned to avoid text overlap */}
-      <div className="absolute top-4 left-4 w-12 h-12 bg-mint/40 rounded-full animate-float pointer-events-none"></div>
-      <div className="absolute top-16 right-4 w-16 h-16 bg-pink-soft/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '1s'}}></div>
-      <div className="absolute bottom-4 left-4 w-10 h-10 bg-lavender/45 rounded-full animate-float pointer-events-none" style={{animationDelay: '2s'}}></div>
-      <div className="absolute top-32 right-16 w-8 h-8 bg-sage/40 rounded-full animate-float pointer-events-none" style={{animationDelay: '0.5s'}}></div>
-      <div className="absolute bottom-16 right-4 w-14 h-14 bg-sky-custom/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '1.5s'}}></div>
+    <div className="min-h-screen bg-gradient-to-br from-sage/5 via-warm-white to-mint/10 relative overflow-hidden">
+      <div className="max-w-6xl mx-auto px-4 py-12 relative">
+        {/* Enhanced Floating decorative elements - positioned to avoid text overlap */}
+        <div className="absolute top-4 left-4 w-12 h-12 bg-mint/40 rounded-full animate-float pointer-events-none"></div>
+        <div className="absolute top-16 right-4 w-16 h-16 bg-pink-soft/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '1s'}}></div>
+        <div className="absolute bottom-4 left-4 w-10 h-10 bg-lavender/45 rounded-full animate-float pointer-events-none" style={{animationDelay: '2s'}}></div>
+        <div className="absolute top-32 right-16 w-8 h-8 bg-sage/40 rounded-full animate-float pointer-events-none" style={{animationDelay: '0.5s'}}></div>
+        <div className="absolute bottom-16 right-4 w-14 h-14 bg-sky-custom/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '1.5s'}}></div>
+        
+        {/* Additional colorful animated bubbles - edge positioned */}
+        <div className="absolute top-8 left-2 w-6 h-6 bg-purple-400/30 rounded-full animate-float pointer-events-none" style={{animationDelay: '3s'}}></div>
+        <div className="absolute top-48 right-2 w-20 h-20 bg-teal-300/25 rounded-full animate-float pointer-events-none" style={{animationDelay: '4s'}}></div>
+        <div className="absolute bottom-32 left-2 w-12 h-12 bg-yellow-300/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '2.5s'}}></div>
+        <div className="absolute top-24 left-8 w-4 h-4 bg-rose-300/40 rounded-full animate-float pointer-events-none" style={{animationDelay: '1.8s'}}></div>
+        <div className="absolute bottom-48 right-8 w-8 h-8 bg-indigo-300/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '3.2s'}}></div>
+        <div className="absolute top-64 left-8 w-18 h-18 bg-emerald-300/25 rounded-full animate-float pointer-events-none" style={{animationDelay: '4.5s'}}></div>
       
-      {/* Additional colorful animated bubbles - edge positioned */}
-      <div className="absolute top-8 left-2 w-6 h-6 bg-purple-400/30 rounded-full animate-float pointer-events-none" style={{animationDelay: '3s'}}></div>
-      <div className="absolute top-48 right-2 w-20 h-20 bg-teal-300/25 rounded-full animate-float pointer-events-none" style={{animationDelay: '4s'}}></div>
-      <div className="absolute bottom-32 left-2 w-12 h-12 bg-yellow-300/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '2.5s'}}></div>
-      <div className="absolute top-24 left-8 w-4 h-4 bg-rose-300/40 rounded-full animate-float pointer-events-none" style={{animationDelay: '1.8s'}}></div>
-      <div className="absolute bottom-48 right-8 w-8 h-8 bg-indigo-300/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '3.2s'}}></div>
-      <div className="absolute top-64 left-8 w-18 h-18 bg-emerald-300/25 rounded-full animate-float pointer-events-none" style={{animationDelay: '4.5s'}}></div>
-      <div className="text-center mb-12">
+        <div className="text-center mb-12">
         <h1 className="text-3xl md:text-4xl font-bold text-soft-charcoal mb-4">Your Personal Planner</h1>
         <p className="text-lg text-soft-charcoal/80">Plan your day with intention and track your wellness goals</p>
       </div>
@@ -234,6 +238,11 @@ const PlannerPage = () => {
                         const newValue = parseInt(e.target.value) || 0;
                         handleWellnessUpdate("water", newValue);
                       }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          setWellnessEditing(null);
+                        }
+                      }}
                       onBlur={() => setWellnessEditing(null)}
                       className="text-center text-lg font-bold border-sky-custom/30"
                       min="0"
@@ -265,6 +274,11 @@ const PlannerPage = () => {
                       onChange={(e) => {
                         const newValue = parseInt(e.target.value) || 0;
                         handleWellnessUpdate("exercise", newValue);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          setWellnessEditing(null);
+                        }
                       }}
                       onBlur={() => setWellnessEditing(null)}
                       className="text-center text-lg font-bold border-pink-soft/30"
@@ -298,6 +312,11 @@ const PlannerPage = () => {
                       onChange={(e) => {
                         const newValue = parseFloat(e.target.value) || 0;
                         handleWellnessUpdate("sleep", newValue);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          setWellnessEditing(null);
+                        }
                       }}
                       onBlur={() => setWellnessEditing(null)}
                       className="text-center text-lg font-bold border-lavender/30"
@@ -789,7 +808,16 @@ const PlannerPage = () => {
               <p className="text-soft-charcoal text-center italic mb-4">
                 "I am capable of handling whatever today brings with grace and confidence."
               </p>
-              <Button className="w-full bg-lavender/30 text-lavender py-2 rounded-full text-sm font-medium hover:bg-lavender/40 transition-colors">
+              <Button 
+                onClick={() => {
+                  saveFavoriteQuote.mutate({
+                    quote: "I am capable of handling whatever today brings with grace and confidence.",
+                    source: "Daily Affirmation"
+                  });
+                }}
+                disabled={saveFavoriteQuote.isPending}
+                className="w-full bg-lavender/30 text-lavender py-2 rounded-full text-sm font-medium hover:bg-lavender/40 transition-colors"
+              >
                 <Heart className="w-4 h-4 mr-2" />
                 Save to Favorites
               </Button>
@@ -802,11 +830,12 @@ const PlannerPage = () => {
       <div className="text-center mt-16 mb-8">
         <Card className="bg-gradient-to-r from-sky-custom/10 to-mint/10 rounded-3xl border border-sky-custom/20 inline-block">
           <CardContent className="p-6">
-            <p className="text-soft-charcoal/80 italic text-lg">
+            <p className="text-soft-charcoal/80 italic text-sm">
               {getDailyQuote()}
             </p>
           </CardContent>
         </Card>
+      </div>
       </div>
     </div>
   );

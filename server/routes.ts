@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertMoodEntrySchema, insertJournalEntrySchema, insertBalanceEntrySchema, insertTaskSchema, insertWellnessSchema, insertThoughtBubbleSchema, insertScheduleEventSchema } from "@shared/schema";
+import { insertMoodEntrySchema, insertJournalEntrySchema, insertBalanceEntrySchema, insertTaskSchema, insertWellnessSchema, insertThoughtBubbleSchema, insertScheduleEventSchema, insertFavoriteQuoteSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Mock user ID for demo (in real app, this would come from authentication)
@@ -252,13 +252,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/schedule-events/:id", async (req, res) => {
+  // Favorite Quotes
+  app.get("/api/favorite-quotes", async (req, res) => {
+    try {
+      const quotes = await storage.getFavoriteQuotes(DEMO_USER_ID);
+      res.json(quotes);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch favorite quotes" });
+    }
+  });
+
+  app.post("/api/favorite-quotes", async (req, res) => {
+    try {
+      const validatedData = insertFavoriteQuoteSchema.parse(req.body);
+      const quote = await storage.createFavoriteQuote(DEMO_USER_ID, validatedData);
+      res.json(quote);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid quote data" });
+    }
+  });
+
+  app.delete("/api/favorite-quotes/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
-      await storage.deleteScheduleEvent(id);
+      await storage.deleteFavoriteQuote(id);
       res.json({ success: true });
     } catch (error) {
-      res.status(400).json({ message: "Failed to delete schedule event" });
+      res.status(400).json({ message: "Failed to delete quote" });
     }
   });
 

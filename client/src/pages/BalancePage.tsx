@@ -1,10 +1,14 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useBalance } from "@/hooks/useBalance";
-import { GraduationCap, Users, Heart, Dumbbell } from "lucide-react";
+import { useBalanceCalculations } from "@/hooks/useBalanceCalculations";
+import { useFavoriteQuotes } from "@/hooks/useFavoriteQuotes";
+import { GraduationCap, Users, Heart, Dumbbell, Star } from "lucide-react";
 
 const BalancePage = () => {
   const { balanceEntries, saveBalanceEntry } = useBalance();
+  const { balanceScore, weeklyProgress, insights } = useBalanceCalculations();
+  const { saveFavoriteQuote } = useFavoriteQuotes();
 
   // Daily motivational quotes
   const dailyQuotes = [
@@ -22,53 +26,56 @@ const BalancePage = () => {
     return dailyQuotes[day % dailyQuotes.length];
   };
 
-  // Calculate balance score (this would be based on actual data in a real app)
-  const balanceScore = 7.2;
+  const currentQuote = getDailyQuote();
+
+  const handleSaveQuote = () => {
+    saveFavoriteQuote.mutate({
+      quote: currentQuote,
+      source: "Daily Balance Quote"
+    });
+  };
+
   const categories = [
     {
       id: "academic",
       name: "Academic",
-      score: 8,
+      score: balanceScore.categoryScores.academic,
       icon: GraduationCap,
       color: "from-sky-custom to-sky-light",
-      description: "You're doing great with your studies! Keep up the momentum."
+      description: balanceScore.categoryScores.academic >= 7 ? "You're doing great with your studies! Keep up the momentum." : 
+                   balanceScore.categoryScores.academic >= 5 ? "Your academic progress is steady. Consider breaking big tasks into smaller steps." :
+                   "Focus on small, manageable study goals each day."
     },
     {
       id: "social", 
       name: "Social",
-      score: 6,
+      score: balanceScore.categoryScores.social,
       icon: Users,
       color: "from-pink-soft to-lavender",
-      description: "Consider reaching out to friends or planning a fun activity."
+      description: balanceScore.categoryScores.social >= 7 ? "Your social connections are thriving!" :
+                   balanceScore.categoryScores.social >= 5 ? "Consider reaching out to friends or planning a fun activity." :
+                   "Try to connect with one person today, even briefly."
     },
     {
       id: "selfCare",
       name: "Self-Care", 
-      score: 5,
+      score: balanceScore.categoryScores.selfCare,
       icon: Heart,
       color: "from-sage to-mint",
-      description: "Time to prioritize yourself! Schedule some me-time today."
+      description: balanceScore.categoryScores.selfCare >= 7 ? "You're taking great care of yourself!" :
+                   balanceScore.categoryScores.selfCare >= 5 ? "Time to prioritize yourself! Schedule some me-time today." :
+                   "Self-care is essential. Start with just 10 minutes for yourself."
     },
     {
       id: "physical",
       name: "Physical",
-      score: 7,
+      score: balanceScore.categoryScores.physical,
       icon: Dumbbell,
       color: "from-lavender to-pink-soft", 
-      description: "Nice work staying active! Keep moving your body."
+      description: balanceScore.categoryScores.physical >= 7 ? "Nice work staying active! Keep moving your body." :
+                   balanceScore.categoryScores.physical >= 5 ? "Add a little more movement to your day when you can." :
+                   "Every step counts! Try a 5-minute walk or stretch."
     }
-  ];
-
-  const weeklyProgress = [
-    { week: "Week 1", score: 6.0 },
-    { week: "Week 2", score: 6.5 },
-    { week: "Week 3", score: 7.2 }
-  ];
-
-  const insights = [
-    { text: "📈 Your balance has improved 20% this month!", color: "border-sage bg-sage/10" },
-    { text: "💡 Try scheduling 30 minutes of self-care daily", color: "border-pink-soft bg-pink-soft/10" },
-    { text: "🎯 Your academic focus is strong - keep it up!", color: "border-lavender bg-lavender/10" }
   ];
 
   const handleSaveBalance = () => {
@@ -83,12 +90,21 @@ const BalancePage = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12 relative">
-      {/* Floating decorative elements - repositioned to edges */}
+      {/* Enhanced Floating decorative elements - more bubbles */}
       <div className="absolute top-4 left-4 w-14 h-14 bg-sage/30 rounded-full animate-float pointer-events-none"></div>
       <div className="absolute top-16 right-4 w-10 h-10 bg-pink-soft/40 rounded-full animate-float pointer-events-none" style={{animationDelay: '1s'}}></div>
       <div className="absolute bottom-4 left-4 w-16 h-16 bg-lavender/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '2s'}}></div>
       <div className="absolute top-32 right-8 w-8 h-8 bg-mint/45 rounded-full animate-float pointer-events-none" style={{animationDelay: '0.5s'}}></div>
       <div className="absolute bottom-16 right-4 w-12 h-12 bg-sky-custom/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '1.5s'}}></div>
+      
+      {/* Additional colorful bubbles */}
+      <div className="absolute top-8 left-2 w-6 h-6 bg-purple-400/30 rounded-full animate-float pointer-events-none" style={{animationDelay: '3s'}}></div>
+      <div className="absolute top-48 right-2 w-18 h-18 bg-teal-300/25 rounded-full animate-float pointer-events-none" style={{animationDelay: '4s'}}></div>
+      <div className="absolute bottom-32 left-2 w-12 h-12 bg-yellow-300/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '2.5s'}}></div>
+      <div className="absolute top-24 left-8 w-4 h-4 bg-rose-300/40 rounded-full animate-float pointer-events-none" style={{animationDelay: '1.8s'}}></div>
+      <div className="absolute bottom-48 right-8 w-8 h-8 bg-indigo-300/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '3.2s'}}></div>
+      <div className="absolute top-64 right-16 w-10 h-10 bg-emerald-300/25 rounded-full animate-float pointer-events-none" style={{animationDelay: '4.5s'}}></div>
+      <div className="absolute bottom-8 left-16 w-14 h-14 bg-amber-300/30 rounded-full animate-float pointer-events-none" style={{animationDelay: '2.8s'}}></div>
       <div className="text-center mb-12">
         <h1 className="text-3xl md:text-4xl font-bold text-soft-charcoal mb-4">Life Balance Tracker</h1>
         <p className="text-lg text-soft-charcoal/80">Visually track how you're balancing all areas of your life</p>
@@ -104,12 +120,16 @@ const BalancePage = () => {
                 <div className="text-center">
                   <div className="text-3xl mb-2">⚖️</div>
                   <div className="text-lg font-semibold text-soft-charcoal">Balance Score</div>
-                  <div className="text-2xl font-bold text-sage">{balanceScore}/10</div>
+                  <div className="text-2xl font-bold text-sage">{balanceScore.overallScore}/10</div>
                 </div>
               </div>
             </div>
           </div>
-          <p className="text-center text-soft-charcoal/80">Your overall balance is looking good! Consider spending a bit more time on self-care.</p>
+          <p className="text-center text-soft-charcoal/80">
+            {balanceScore.overallScore >= 7 ? "Your overall balance is excellent! Keep up the great work." :
+             balanceScore.overallScore >= 5 ? "Your balance is developing well. Small adjustments can make a big difference." :
+             "Focus on one area at a time. Every small step toward balance matters."}
+          </p>
         </CardContent>
       </Card>
 
@@ -239,17 +259,20 @@ const BalancePage = () => {
               </div>
               <h3 className="text-lg font-semibold text-soft-charcoal/90 mb-3">Balance Wisdom</h3>
             </div>
-            <blockquote className="text-soft-charcoal/80 italic text-xl leading-relaxed font-medium mb-4">
-              "{getDailyQuote()}"
+            <blockquote className="text-soft-charcoal/80 italic text-sm leading-relaxed font-medium mb-4">
+              "{currentQuote}"
             </blockquote>
             <div className="flex gap-2 justify-center">
               <Button
+                onClick={handleSaveQuote}
+                disabled={saveFavoriteQuote.isPending}
                 variant="ghost"
                 size="sm"
                 className="text-sage hover:text-sage-dark hover:bg-sage/10"
                 title="Add to favorites"
               >
-                ♡ Save Quote
+                <Star className="w-3 h-3 mr-1" />
+                Save Quote
               </Button>
             </div>
           </CardContent>

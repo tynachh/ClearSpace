@@ -1,6 +1,7 @@
 import { 
   thoughtBubbles,
   scheduleEvents,
+  favoriteQuotes,
   type User, 
   type InsertUser, 
   type MoodEntry, 
@@ -16,7 +17,9 @@ import {
   type ThoughtBubble,
   type InsertThoughtBubble,
   type ScheduleEvent,
-  type InsertScheduleEvent
+  type InsertScheduleEvent,
+  type FavoriteQuote,
+  type InsertFavoriteQuote
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and } from "drizzle-orm";
@@ -62,6 +65,11 @@ export interface IStorage {
   createScheduleEvent(userId: number, event: InsertScheduleEvent): Promise<ScheduleEvent>;
   updateScheduleEvent(id: number, updates: Partial<ScheduleEvent>): Promise<ScheduleEvent>;
   deleteScheduleEvent(id: number): Promise<void>;
+
+  // Favorite Quotes
+  getFavoriteQuotes(userId: number): Promise<FavoriteQuote[]>;
+  createFavoriteQuote(userId: number, quote: InsertFavoriteQuote): Promise<FavoriteQuote>;
+  deleteFavoriteQuote(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -208,6 +216,20 @@ export class DatabaseStorage implements IStorage {
 
   async deleteScheduleEvent(id: number): Promise<void> {
     await db.delete(schema.scheduleEvents).where(eq(schema.scheduleEvents.id, id));
+  }
+
+  async getFavoriteQuotes(userId: number): Promise<FavoriteQuote[]> {
+    return await db.select().from(schema.favoriteQuotes)
+      .where(eq(schema.favoriteQuotes.userId, userId));
+  }
+
+  async createFavoriteQuote(userId: number, quote: InsertFavoriteQuote): Promise<FavoriteQuote> {
+    const [newQuote] = await db.insert(schema.favoriteQuotes).values({ ...quote, userId }).returning();
+    return newQuote;
+  }
+
+  async deleteFavoriteQuote(id: number): Promise<void> {
+    await db.delete(schema.favoriteQuotes).where(eq(schema.favoriteQuotes.id, id));
   }
 }
 

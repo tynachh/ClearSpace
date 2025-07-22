@@ -16,6 +16,7 @@ const Navigation = () => {
     { path: "/balance", label: "Balance" },
     { path: "/planner", label: "Planner" },
     { path: "/bubbles", label: "Quick Bubbles" },
+    { path: "/favorites", label: "Favorites" },
   ];
 
   const toggleMobileMenu = () => {

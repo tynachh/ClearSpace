@@ -11,6 +11,7 @@ import MeditationPage from "./pages/MeditationPage";
 import BalancePage from "./pages/BalancePage";
 import PlannerPage from "./pages/PlannerPage";
 import QuickBubblesPage from "./pages/QuickBubblesPage";
+import FavoritesPage from "./pages/FavoritesPage";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/balance" component={BalancePage} />
       <Route path="/planner" component={PlannerPage} />
       <Route path="/bubbles" component={QuickBubblesPage} />
+      <Route path="/favorites" component={FavoritesPage} />
       <Route component={NotFound} />
     </Switch>
   );
