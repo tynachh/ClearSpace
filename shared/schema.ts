@@ -49,6 +49,7 @@ export const wellness = pgTable("wellness", {
   water: integer("water").notNull().default(0),
   waterGoal: integer("water_goal").notNull().default(8),
   exercise: integer("exercise").notNull().default(0),
+  exerciseGoal: integer("exercise_goal").notNull().default(45),
   sleep: integer("sleep").notNull().default(0),
   bedtime: text("bedtime"),
   wakeTime: text("wake_time"),

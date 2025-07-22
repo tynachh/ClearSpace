@@ -160,7 +160,7 @@ const PlannerPage = () => {
     deleteScheduleEvent.mutate(eventId);
   };
 
-  const handleWellnessUpdate = (field: string, value: number) => {
+  const handleWellnessUpdate = (field: string, value: number | string) => {
     const today = format(new Date(), "yyyy-MM-dd");
     updateWellness.mutate({ 
       [field]: value,
@@ -172,18 +172,26 @@ const PlannerPage = () => {
   const currentExercise = wellness.data?.exercise || 0;
   const currentSleep = wellness.data?.sleep || 0;
   const waterGoal = wellness.data?.waterGoal || 8;
-  const exerciseGoal = 45; // Default exercise goal in minutes
+  const exerciseGoal = wellness.data?.exerciseGoal || 45;
   const bedtime = wellness.data?.bedtime || "10:00 PM";
   const wakeTime = wellness.data?.wakeTime || "7:00 AM";
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-12 relative">
-      {/* Floating decorative elements */}
+    <div className="max-w-6xl mx-auto px-4 py-12 relative overflow-hidden">
+      {/* Enhanced Floating decorative elements with more bubbles */}
       <div className="absolute top-8 left-16 w-12 h-12 bg-mint/40 rounded-full animate-float"></div>
       <div className="absolute top-32 right-12 w-16 h-16 bg-pink-soft/35 rounded-full animate-float" style={{animationDelay: '1s'}}></div>
       <div className="absolute bottom-24 left-8 w-10 h-10 bg-lavender/45 rounded-full animate-float" style={{animationDelay: '2s'}}></div>
       <div className="absolute top-56 right-24 w-8 h-8 bg-sage/40 rounded-full animate-float" style={{animationDelay: '0.5s'}}></div>
       <div className="absolute bottom-40 right-8 w-14 h-14 bg-sky-custom/35 rounded-full animate-float" style={{animationDelay: '1.5s'}}></div>
+      
+      {/* Additional animated bubbles for better aesthetic */}
+      <div className="absolute top-20 left-1/4 w-6 h-6 bg-mint/30 rounded-full animate-float" style={{animationDelay: '3s'}}></div>
+      <div className="absolute top-80 right-1/3 w-20 h-20 bg-lavender/20 rounded-full animate-float" style={{animationDelay: '4s'}}></div>
+      <div className="absolute bottom-60 left-1/3 w-12 h-12 bg-pink-soft/30 rounded-full animate-float" style={{animationDelay: '2.5s'}}></div>
+      <div className="absolute top-40 left-1/2 w-4 h-4 bg-sky-custom/50 rounded-full animate-float" style={{animationDelay: '1.8s'}}></div>
+      <div className="absolute bottom-80 right-1/4 w-8 h-8 bg-sage/35 rounded-full animate-float" style={{animationDelay: '3.2s'}}></div>
+      <div className="absolute top-96 left-20 w-18 h-18 bg-mint/25 rounded-full animate-float" style={{animationDelay: '4.5s'}}></div>
       <div className="text-center mb-12">
         <h1 className="text-3xl md:text-4xl font-bold text-soft-charcoal mb-4">Your Personal Planner</h1>
         <p className="text-lg text-soft-charcoal/80">Plan your day with intention and track your wellness goals</p>
@@ -221,10 +229,15 @@ const PlannerPage = () => {
                     <Input 
                       type="number"
                       value={currentWater}
-                      onChange={(e) => handleWellnessUpdate("water", parseInt(e.target.value) || 0)}
+                      onChange={(e) => {
+                        const newValue = parseInt(e.target.value) || 0;
+                        handleWellnessUpdate("water", newValue);
+                      }}
+                      onBlur={() => setWellnessEditing(null)}
                       className="text-center text-lg font-bold border-sky-custom/30"
                       min="0"
                       max="20"
+                      autoFocus
                     />
                     <div className="text-sm text-soft-charcoal/80">/ {waterGoal} glasses</div>
                   </div>
@@ -248,10 +261,15 @@ const PlannerPage = () => {
                     <Input 
                       type="number"
                       value={currentExercise}
-                      onChange={(e) => handleWellnessUpdate("exercise", parseInt(e.target.value) || 0)}
+                      onChange={(e) => {
+                        const newValue = parseInt(e.target.value) || 0;
+                        handleWellnessUpdate("exercise", newValue);
+                      }}
+                      onBlur={() => setWellnessEditing(null)}
                       className="text-center text-lg font-bold border-pink-soft/30"
                       min="0"
                       max="300"
+                      autoFocus
                     />
                     <div className="text-sm text-soft-charcoal/80">minutes</div>
                   </div>
@@ -276,10 +294,15 @@ const PlannerPage = () => {
                       type="number"
                       step="0.5"
                       value={currentSleep}
-                      onChange={(e) => handleWellnessUpdate("sleep", parseFloat(e.target.value) || 0)}
+                      onChange={(e) => {
+                        const newValue = parseFloat(e.target.value) || 0;
+                        handleWellnessUpdate("sleep", newValue);
+                      }}
+                      onBlur={() => setWellnessEditing(null)}
                       className="text-center text-lg font-bold border-lavender/30"
                       min="0"
                       max="12"
+                      autoFocus
                     />
                     <div className="text-sm text-soft-charcoal/80">hours</div>
                   </div>
@@ -606,26 +629,52 @@ const PlannerPage = () => {
             <CardContent className="p-6">
               <h3 className="text-lg font-semibold text-soft-charcoal mb-4">Exercise</h3>
               <div className="space-y-3 mb-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-soft-charcoal">Morning walk</span>
-                  <span className="text-sm font-medium text-pink-soft">20 min</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-soft-charcoal">Yoga session</span>
-                  <span className="text-sm font-medium text-pink-soft">10 min</span>
-                </div>
                 <div className="w-full bg-pink-soft/20 rounded-full h-2">
                   <div 
-                    className="bg-gradient-to-r from-pink-soft to-lavender h-2 rounded-full"
-                    style={{ width: `${(currentExercise / exerciseGoal) * 100}%` }}
+                    className="bg-gradient-to-r from-pink-soft to-lavender h-2 rounded-full transition-all duration-300"
+                    style={{ width: `${Math.min((currentExercise / exerciseGoal) * 100, 100)}%` }}
                   ></div>
                 </div>
                 <div className="text-center text-sm text-soft-charcoal/80">{currentExercise}/{exerciseGoal} minutes goal</div>
               </div>
-              <Button className="w-full bg-pink-soft/20 text-pink-soft py-2 rounded-full text-sm font-medium hover:bg-pink-soft/30 transition-colors">
-                <Plus className="w-4 h-4 mr-2" />
-                Log Activity
-              </Button>
+              <div className="flex gap-2">
+                <Button 
+                  onClick={() => setWellnessEditing(wellnessEditing === "exerciseGoal" ? null : "exerciseGoal")}
+                  variant="outline"
+                  className="flex-1 border-pink-soft/30 text-pink-soft hover:bg-pink-soft/10"
+                >
+                  Set Goal
+                </Button>
+                <Button 
+                  onClick={() => setWellnessEditing(wellnessEditing === "exercise" ? null : "exercise")}
+                  className="flex-1 bg-pink-soft/20 text-pink-soft hover:bg-pink-soft/30 transition-colors"
+                >
+                  {currentExercise > 0 ? "Update" : "Log"} Activity
+                </Button>
+              </div>
+              
+              {/* Exercise Goal Editor */}
+              {wellnessEditing === "exerciseGoal" && (
+                <div className="mt-3 p-3 bg-pink-soft/10 rounded-xl border border-pink-soft/20">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-soft-charcoal">Daily goal:</span>
+                    <Input
+                      type="number"
+                      value={exerciseGoal}
+                      onChange={(e) => {
+                        const newValue = parseInt(e.target.value) || 45;
+                        handleWellnessUpdate("exerciseGoal", newValue);
+                      }}
+                      onBlur={() => setWellnessEditing(null)}
+                      className="w-20 text-sm border-pink-soft/30"
+                      min="5"
+                      max="300"
+                      autoFocus
+                    />
+                    <span className="text-sm text-soft-charcoal">minutes</span>
+                  </div>
+                </div>
+              )}
             </CardContent>
           </Card>
 
@@ -705,10 +754,15 @@ const PlannerPage = () => {
                       <Input
                         type="number"
                         value={waterGoal}
-                        onChange={(e) => handleWellnessUpdate("waterGoal", parseInt(e.target.value) || 8)}
+                        onChange={(e) => {
+                          const newValue = parseInt(e.target.value) || 8;
+                          handleWellnessUpdate("waterGoal", newValue);
+                        }}
+                        onBlur={() => setWellnessEditing(null)}
                         className="w-16 text-xs border-lavender/30"
                         min="1"
                         max="20"
+                        autoFocus
                       />
                       <Button size="sm" variant="ghost" onClick={() => setWellnessEditing(null)}>
                         <Save className="w-3 h-3" />
