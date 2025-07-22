@@ -31,8 +31,30 @@ export function useJournal() {
     },
   });
 
+  const deleteJournalEntry = useMutation({
+    mutationFn: async (id: number) => {
+      const response = await apiRequest("DELETE", `/api/journal-entries/${id}`);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/journal-entries"] });
+      toast({
+        title: "Entry deleted",
+        description: "Journal entry has been removed.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Failed to delete entry",
+        description: "Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   return {
     journalEntries,
     saveJournalEntry,
+    deleteJournalEntry,
   };
 }

@@ -167,12 +167,12 @@ const QuickBubblesPage = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12 relative">
-      {/* Floating decorative elements */}
-      <div className="absolute top-16 left-8 w-12 h-12 rounded-full animate-float" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.3}}></div>
-      <div className="absolute top-32 right-12 w-8 h-8 rounded-full animate-float" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.4, animationDelay: '1s'}}></div>
-      <div className="absolute bottom-24 left-16 w-16 h-16 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 78%, 85%)', opacity: 0.35, animationDelay: '2s'}}></div>
-      <div className="absolute top-48 right-24 w-10 h-10 rounded-full animate-float" style={{backgroundColor: 'hsl(195, 100%, 51%)', opacity: 0.3, animationDelay: '0.5s'}}></div>
-      <div className="absolute bottom-48 right-8 w-14 h-14 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 55%, 68%)', opacity: 0.4, animationDelay: '1.5s'}}></div>
+      {/* Floating decorative elements - edge positioned */}
+      <div className="absolute top-4 left-4 w-12 h-12 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.3}}></div>
+      <div className="absolute top-16 right-4 w-8 h-8 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.4, animationDelay: '1s'}}></div>
+      <div className="absolute bottom-4 left-4 w-16 h-16 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(163, 78%, 85%)', opacity: 0.35, animationDelay: '2s'}}></div>
+      <div className="absolute top-32 right-8 w-10 h-10 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(195, 100%, 51%)', opacity: 0.3, animationDelay: '0.5s'}}></div>
+      <div className="absolute bottom-16 right-4 w-14 h-14 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(163, 55%, 68%)', opacity: 0.4, animationDelay: '1.5s'}}></div>
 
       <div className="text-center mb-12">
         <h1 className="text-3xl md:text-4xl font-bold text-soft-charcoal mb-4">Quick Bubbles</h1>
@@ -251,7 +251,7 @@ const QuickBubblesPage = () => {
             return (
               <div
                 key={bubble.id}
-                className={`absolute rounded-full border shadow-lg transition-all duration-200 hover:shadow-xl cursor-pointer flex items-center justify-center animate-float ${bubbleSize} ${position}`}
+                className={`group absolute rounded-full border shadow-lg transition-all duration-200 hover:shadow-xl cursor-pointer flex items-center justify-center animate-float ${bubbleSize} ${position}`}
                 style={{
                   backgroundColor: colorInfo.light,
                   borderColor: colorInfo.bg,
@@ -288,7 +288,7 @@ const QuickBubblesPage = () => {
                       <p className="text-soft-charcoal text-center leading-tight break-words px-1">
                         {bubble.content.length > 50 ? `${bubble.content.substring(0, 50)}...` : bubble.content}
                       </p>
-                      <div className="absolute top-1 right-1 flex gap-1 opacity-0 hover:opacity-100 transition-opacity">
+                      <div className="absolute top-1 right-1 flex gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
                         <button
                           onClick={() => handleEditBubble(bubble)}
                           className="w-4 h-4 bg-white/80 rounded-full flex items-center justify-center hover:bg-white"

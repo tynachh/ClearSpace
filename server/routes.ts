@@ -47,6 +47,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.delete("/api/journal-entries/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.deleteJournalEntry(id);
+      res.json({ success: true });
+    } catch (error) {
+      res.status(400).json({ message: "Failed to delete journal entry" });
+    }
+  });
+
   // Balance entries
   app.get("/api/balance-entries", async (req, res) => {
     try {

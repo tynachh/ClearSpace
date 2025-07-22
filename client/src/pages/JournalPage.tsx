@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { useJournal } from "@/hooks/useJournal";
 import { format } from "date-fns";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, Trash2 } from "lucide-react";
 
 const journalPrompts = [
   {
@@ -30,7 +30,7 @@ const JournalPage = () => {
   const [title, setTitle] = useState("");
   const [showAllEntries, setShowAllEntries] = useState(false);
   const [expandedEntry, setExpandedEntry] = useState<number | null>(null);
-  const { journalEntries, saveJournalEntry } = useJournal();
+  const { journalEntries, saveJournalEntry, deleteJournalEntry } = useJournal();
 
   // Daily motivational quotes
   const dailyQuotes = [
@@ -67,12 +67,12 @@ const JournalPage = () => {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 relative">
-      {/* Floating decorative elements */}
-      <div className="absolute top-16 left-8 w-10 h-10 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 78%, 85%)', opacity: 0.4}}></div>
-      <div className="absolute top-40 right-12 w-14 h-14 rounded-full animate-float" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.35, animationDelay: '1s'}}></div>
-      <div className="absolute bottom-32 left-16 w-12 h-12 rounded-full animate-float" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.45, animationDelay: '2s'}}></div>
-      <div className="absolute top-80 right-8 w-8 h-8 rounded-full animate-float" style={{backgroundColor: 'hsl(163, 55%, 68%)', opacity: 0.4, animationDelay: '0.5s'}}></div>
-      <div className="absolute bottom-16 right-24 w-16 h-16 rounded-full animate-float" style={{backgroundColor: 'hsl(195, 100%, 51%)', opacity: 0.3, animationDelay: '1.5s'}}></div>
+      {/* Floating decorative elements - edge positioned to avoid text */}
+      <div className="absolute top-4 left-2 w-10 h-10 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(163, 78%, 85%)', opacity: 0.4}}></div>
+      <div className="absolute top-20 right-4 w-14 h-14 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(326, 78%, 83%)', opacity: 0.35, animationDelay: '1s'}}></div>
+      <div className="absolute bottom-4 left-4 w-12 h-12 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(280, 90%, 86%)', opacity: 0.45, animationDelay: '2s'}}></div>
+      <div className="absolute top-48 right-2 w-8 h-8 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(163, 55%, 68%)', opacity: 0.4, animationDelay: '0.5s'}}></div>
+      <div className="absolute bottom-16 right-4 w-16 h-16 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(195, 100%, 51%)', opacity: 0.3, animationDelay: '1.5s'}}></div>
       <div className="text-center mb-12">
         <h1 className="text-3xl md:text-4xl font-bold text-soft-charcoal mb-4">Brain Dump Journal</h1>
         <p className="text-lg text-soft-charcoal/80">Get it all out. This is your judgment-free zone to clear your head.</p>
@@ -192,14 +192,25 @@ const JournalPage = () => {
                         <span>{entry.content.split(' ').length} words</span>
                       </div>
                     </div>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setExpandedEntry(expandedEntry === entry.id ? null : entry.id)}
-                      className="text-sage hover:text-sage-dark p-2"
-                    >
-                      {expandedEntry === entry.id ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-                    </Button>
+                    <div className="flex gap-1">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => deleteJournalEntry.mutate(entry.id)}
+                        className="text-red-500 hover:text-red-600 p-2"
+                        title="Delete entry"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setExpandedEntry(expandedEntry === entry.id ? null : entry.id)}
+                        className="text-sage hover:text-sage-dark p-2"
+                      >
+                        {expandedEntry === entry.id ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                      </Button>
+                    </div>
                   </div>
                   
                   <div className="text-soft-charcoal/80 text-sm leading-relaxed">

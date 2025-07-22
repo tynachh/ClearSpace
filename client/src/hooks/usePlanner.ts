@@ -102,7 +102,7 @@ export function usePlanner() {
     onSuccess: (data) => {
       // Update cache immediately to show changes
       queryClient.setQueryData(["/api/wellness/today"], data);
-      queryClient.invalidateQueries({ queryKey: ["/api/wellness/today"] });
+      queryClient.refetchQueries({ queryKey: ["/api/wellness/today"] });
       queryClient.invalidateQueries({ queryKey: ["/api/balance"] });
     },
     onError: () => {

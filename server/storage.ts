@@ -94,6 +94,10 @@ export class DatabaseStorage implements IStorage {
     return newEntry;
   }
 
+  async deleteJournalEntry(id: number): Promise<void> {
+    await db.delete(schema.journalEntries).where(eq(schema.journalEntries.id, id));
+  }
+
   async getJournalEntries(userId: number): Promise<JournalEntry[]> {
     return await db.select().from(schema.journalEntries).where(eq(schema.journalEntries.userId, userId));
   }

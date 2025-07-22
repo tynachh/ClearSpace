@@ -179,24 +179,20 @@ const PlannerPage = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12 relative overflow-hidden">
-      {/* Enhanced Floating decorative elements with more bubbles */}
-      <div className="absolute top-8 left-16 w-12 h-12 bg-mint/40 rounded-full animate-float"></div>
-      <div className="absolute top-32 right-12 w-16 h-16 bg-pink-soft/35 rounded-full animate-float" style={{animationDelay: '1s'}}></div>
-      <div className="absolute bottom-24 left-8 w-10 h-10 bg-lavender/45 rounded-full animate-float" style={{animationDelay: '2s'}}></div>
-      <div className="absolute top-56 right-24 w-8 h-8 bg-sage/40 rounded-full animate-float" style={{animationDelay: '0.5s'}}></div>
-      <div className="absolute bottom-40 right-8 w-14 h-14 bg-sky-custom/35 rounded-full animate-float" style={{animationDelay: '1.5s'}}></div>
+      {/* Enhanced Floating decorative elements - positioned to avoid text overlap */}
+      <div className="absolute top-4 left-4 w-12 h-12 bg-mint/40 rounded-full animate-float pointer-events-none"></div>
+      <div className="absolute top-16 right-4 w-16 h-16 bg-pink-soft/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '1s'}}></div>
+      <div className="absolute bottom-4 left-4 w-10 h-10 bg-lavender/45 rounded-full animate-float pointer-events-none" style={{animationDelay: '2s'}}></div>
+      <div className="absolute top-32 right-16 w-8 h-8 bg-sage/40 rounded-full animate-float pointer-events-none" style={{animationDelay: '0.5s'}}></div>
+      <div className="absolute bottom-16 right-4 w-14 h-14 bg-sky-custom/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '1.5s'}}></div>
       
-      {/* Additional colorful animated bubbles */}
-      <div className="absolute top-20 left-1/4 w-6 h-6 bg-purple-400/30 rounded-full animate-float" style={{animationDelay: '3s'}}></div>
-      <div className="absolute top-80 right-1/3 w-20 h-20 bg-teal-300/25 rounded-full animate-float" style={{animationDelay: '4s'}}></div>
-      <div className="absolute bottom-60 left-1/3 w-12 h-12 bg-yellow-300/35 rounded-full animate-float" style={{animationDelay: '2.5s'}}></div>
-      <div className="absolute top-40 left-1/2 w-4 h-4 bg-rose-300/40 rounded-full animate-float" style={{animationDelay: '1.8s'}}></div>
-      <div className="absolute bottom-80 right-1/4 w-8 h-8 bg-indigo-300/35 rounded-full animate-float" style={{animationDelay: '3.2s'}}></div>
-      <div className="absolute top-96 left-20 w-18 h-18 bg-emerald-300/25 rounded-full animate-float" style={{animationDelay: '4.5s'}}></div>
-      <div className="absolute top-64 right-16 w-14 h-14 bg-orange-300/30 rounded-full animate-float" style={{animationDelay: '5s'}}></div>
-      <div className="absolute bottom-32 left-1/2 w-7 h-7 bg-cyan-300/35 rounded-full animate-float" style={{animationDelay: '2.8s'}}></div>
-      <div className="absolute top-28 right-1/3 w-9 h-9 bg-fuchsia-300/30 rounded-full animate-float" style={{animationDelay: '3.7s'}}></div>
-      <div className="absolute bottom-48 right-32 w-11 h-11 bg-lime-300/25 rounded-full animate-float" style={{animationDelay: '4.2s'}}></div>
+      {/* Additional colorful animated bubbles - edge positioned */}
+      <div className="absolute top-8 left-2 w-6 h-6 bg-purple-400/30 rounded-full animate-float pointer-events-none" style={{animationDelay: '3s'}}></div>
+      <div className="absolute top-48 right-2 w-20 h-20 bg-teal-300/25 rounded-full animate-float pointer-events-none" style={{animationDelay: '4s'}}></div>
+      <div className="absolute bottom-32 left-2 w-12 h-12 bg-yellow-300/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '2.5s'}}></div>
+      <div className="absolute top-24 left-8 w-4 h-4 bg-rose-300/40 rounded-full animate-float pointer-events-none" style={{animationDelay: '1.8s'}}></div>
+      <div className="absolute bottom-48 right-8 w-8 h-8 bg-indigo-300/35 rounded-full animate-float pointer-events-none" style={{animationDelay: '3.2s'}}></div>
+      <div className="absolute top-64 left-8 w-18 h-18 bg-emerald-300/25 rounded-full animate-float pointer-events-none" style={{animationDelay: '4.5s'}}></div>
       <div className="text-center mb-12">
         <h1 className="text-3xl md:text-4xl font-bold text-soft-charcoal mb-4">Your Personal Planner</h1>
         <p className="text-lg text-soft-charcoal/80">Plan your day with intention and track your wellness goals</p>
