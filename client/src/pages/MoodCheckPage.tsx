@@ -101,14 +101,14 @@ const MoodCheckPage = () => {
       <div className="absolute top-32 right-8 w-10 h-10 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(163, 78%, 85%)', opacity: 0.45, animationDelay: '0.5s'}}></div>
       <div className="absolute bottom-16 right-4 w-14 h-14 rounded-full animate-float pointer-events-none" style={{backgroundColor: 'hsl(195, 100%, 51%)', opacity: 0.3, animationDelay: '1.5s'}}></div>
       <div className="text-center mb-12">
-        <h1 className="text-3xl md:text-4xl font-bold text-soft-charcoal mb-4">How are you feeling today?</h1>
-        <p className="text-lg text-soft-charcoal/80">Let's check in with your mood and create a day that works for you</p>
+        <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">How are you feeling today?</h1>
+        <p className="text-lg text-muted-foreground">Let's check in with your mood and create a day that works for you</p>
       </div>
 
       {/* Mood Selection */}
-      <Card className="bg-warm-white rounded-3xl shadow-sm border border-sage/10 mb-8">
+      <Card className="bg-card rounded-3xl shadow-sm border border-border mb-8">
         <CardContent className="p-8">
-          <h2 className="text-xl font-semibold text-soft-charcoal mb-6">Choose your current mood:</h2>
+          <h2 className="text-xl font-semibold text-foreground mb-6">Choose your current mood:</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {moods.map((mood) => (
               <Button
@@ -117,31 +117,31 @@ const MoodCheckPage = () => {
                 className={cn(
                   "p-6 h-auto rounded-2xl border-2 transition-all duration-200 text-center flex flex-col items-center space-y-2",
                   selectedMood === mood.id
-                    ? "border-sage bg-sage/10"
-                    : "border-sage/20 hover:border-sage"
+                    ? "border-sage bg-sage/10 dark:bg-sage/20"
+                    : "border-sage/20 dark:border-sage/40 hover:border-sage"
                 )}
                 onClick={() => handleMoodSelect(mood.id)}
               >
                 <div className="text-3xl">{mood.emoji}</div>
-                <div className="font-medium text-soft-charcoal">{mood.label}</div>
+                <div className="font-medium text-foreground">{mood.label}</div>
               </Button>
             ))}
           </div>
 
           {/* Energy Level */}
           <div className="mt-8">
-            <h3 className="text-lg font-semibold text-soft-charcoal mb-4">Energy Level (1-10):</h3>
+            <h3 className="text-lg font-semibold text-foreground mb-4">Energy Level (1-10):</h3>
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-soft-charcoal/80">Low</span>
+              <span className="text-sm text-muted-foreground">Low</span>
               <input
                 type="range"
                 min="1"
                 max="10"
                 value={energy}
                 onChange={(e) => setEnergy(Number(e.target.value))}
-                className="flex-1 h-2 bg-sage/20 rounded-lg appearance-none cursor-pointer slider"
+                className="flex-1 h-2 bg-sage/20 dark:bg-sage/30 rounded-lg appearance-none cursor-pointer slider"
               />
-              <span className="text-sm text-soft-charcoal/80">High</span>
+              <span className="text-sm text-muted-foreground">High</span>
               <span className="text-lg font-semibold text-sage min-w-[2rem]">{energy}</span>
             </div>
           </div>
@@ -150,19 +150,19 @@ const MoodCheckPage = () => {
 
       {/* Mood Insights */}
       {selectedMoodData && (
-        <Card className="bg-gradient-to-r from-sage/10 to-mint/10 rounded-3xl border border-sage/20 mb-8 animate-fade-in">
+        <Card className="bg-gradient-to-r from-sage/10 to-mint/10 dark:from-sage/15 dark:to-mint/15 rounded-3xl border border-sage/20 dark:border-sage/40 mb-8 animate-fade-in">
           <CardContent className="p-8">
-            <h3 className="text-xl font-semibold text-soft-charcoal mb-4">Your personalized insights:</h3>
+            <h3 className="text-xl font-semibold text-foreground mb-4">Your personalized insights:</h3>
             <div className="space-y-4">
-              <h4 className="text-lg font-semibold text-soft-charcoal">{selectedMoodData.title}</h4>
-              <p className="text-soft-charcoal/80">{selectedMoodData.description}</p>
+              <h4 className="text-lg font-semibold text-foreground">{selectedMoodData.title}</h4>
+              <p className="text-muted-foreground">{selectedMoodData.description}</p>
               <div className="space-y-2">
-                <h5 className="font-medium text-soft-charcoal">Suggested activities:</h5>
+                <h5 className="font-medium text-foreground">Suggested activities:</h5>
                 <ul className="space-y-2">
                   {selectedMoodData.suggestions.map((suggestion, index) => (
                     <li key={index} className="flex items-center space-x-2">
                       <div className="w-2 h-2 bg-sage rounded-full"></div>
-                      <span className="text-sm text-soft-charcoal/80">{suggestion}</span>
+                      <span className="text-sm text-muted-foreground">{suggestion}</span>
                     </li>
                   ))}
                 </ul>
@@ -177,7 +177,7 @@ const MoodCheckPage = () => {
                 {saveMoodEntry.isPending ? "Saving..." : "Save Mood Check"}
               </Button>
               <Link href="/planner">
-                <Button variant="outline" className="px-6 py-3 rounded-full font-medium border-sage hover:bg-sage/10 transition-all duration-200">
+                <Button variant="outline" className="px-6 py-3 rounded-full font-medium border-sage hover:bg-sage/10 dark:hover:bg-sage/20 transition-all duration-200">
                   Create Your Day Plan
                 </Button>
               </Link>
@@ -188,35 +188,35 @@ const MoodCheckPage = () => {
 
       {/* Quick Actions */}
       <div className="grid md:grid-cols-3 gap-6">
-        <Card className="bg-warm-white rounded-2xl shadow-sm border border-sage/10">
+        <Card className="bg-card rounded-2xl shadow-sm border border-border">
           <CardContent className="p-6">
-            <h3 className="text-lg font-semibold text-soft-charcoal mb-3">Quick Meditation</h3>
-            <p className="text-soft-charcoal/80 mb-4">5-minute breathing exercise</p>
+            <h3 className="text-lg font-semibold text-foreground mb-3">Quick Meditation</h3>
+            <p className="text-muted-foreground mb-4">5-minute breathing exercise</p>
             <Link href="/meditation">
-              <Button className="bg-sage/20 text-sage px-4 py-2 rounded-full text-sm font-medium hover:bg-sage/30 transition-colors">
+              <Button className="bg-sage/20 dark:bg-sage/30 text-sage px-4 py-2 rounded-full text-sm font-medium hover:bg-sage/30 dark:hover:bg-sage/40 transition-colors">
                 Start Now
               </Button>
             </Link>
           </CardContent>
         </Card>
 
-        <Card className="bg-warm-white rounded-2xl shadow-sm border border-sage/10">
+        <Card className="bg-card rounded-2xl shadow-sm border border-border">
           <CardContent className="p-6">
-            <h3 className="text-lg font-semibold text-soft-charcoal mb-3">Brain Dump</h3>
-            <p className="text-soft-charcoal/80 mb-4">Clear your mind on paper</p>
+            <h3 className="text-lg font-semibold text-foreground mb-3">Brain Dump</h3>
+            <p className="text-muted-foreground mb-4">Clear your mind on paper</p>
             <Link href="/journal">
-              <Button className="bg-pink-soft/20 text-pink-soft px-4 py-2 rounded-full text-sm font-medium hover:bg-pink-soft/30 transition-colors">
+              <Button className="bg-pink-soft/20 dark:bg-pink-soft/30 text-pink-soft px-4 py-2 rounded-full text-sm font-medium hover:bg-pink-soft/30 dark:hover:bg-pink-soft/40 transition-colors">
                 Write Now
               </Button>
             </Link>
           </CardContent>
         </Card>
 
-        <Card className="bg-warm-white rounded-2xl shadow-sm border border-sage/10">
+        <Card className="bg-card rounded-2xl shadow-sm border border-border">
           <CardContent className="p-6">
-            <h3 className="text-lg font-semibold text-soft-charcoal mb-3">Daily Affirmation</h3>
-            <p className="text-soft-charcoal/80 mb-4">"You are capable of amazing things." ✨</p>
-            <Button className="bg-lavender/20 text-lavender px-4 py-2 rounded-full text-sm font-medium hover:bg-lavender/30 transition-colors">
+            <h3 className="text-lg font-semibold text-foreground mb-3">Daily Affirmation</h3>
+            <p className="text-muted-foreground mb-4">"You are capable of amazing things." ✨</p>
+            <Button className="bg-lavender/20 dark:bg-lavender/30 text-lavender px-4 py-2 rounded-full text-sm font-medium hover:bg-lavender/30 dark:hover:bg-lavender/40 transition-colors">
               New Quote
             </Button>
           </CardContent>
