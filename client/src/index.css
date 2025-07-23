@@ -39,25 +39,38 @@
 }
 
 .dark {
-  --background: hsl(224, 71%, 4%);
+  --background: hsl(216, 20%, 8%);
   --foreground: hsl(213, 31%, 91%);
-  --muted: hsl(223, 47%, 11%);
+  --muted: hsl(216, 20%, 15%);
   --muted-foreground: hsl(215, 20%, 65%);
-  --popover: hsl(224, 71%, 4%);
+  --popover: hsl(216, 20%, 10%);
   --popover-foreground: hsl(213, 31%, 91%);
-  --card: hsl(224, 71%, 4%);
+  --card: hsl(216, 20%, 12%);
   --card-foreground: hsl(213, 31%, 91%);
-  --border: hsl(223, 47%, 11%);
-  --input: hsl(223, 47%, 11%);
-  --primary: hsl(163, 50%, 71%);
-  --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(223, 47%, 11%);
+  --border: hsl(216, 20%, 18%);
+  --input: hsl(216, 20%, 18%);
+  --primary: hsl(163, 50%, 60%);
+  --primary-foreground: hsl(216, 20%, 8%);
+  --secondary: hsl(216, 20%, 15%);
   --secondary-foreground: hsl(213, 31%, 91%);
-  --accent: hsl(223, 47%, 11%);
+  --accent: hsl(216, 20%, 15%);
   --accent-foreground: hsl(213, 31%, 91%);
   --destructive: hsl(0, 63%, 31%);
   --destructive-foreground: hsl(213, 31%, 91%);
-  --ring: hsl(163, 50%, 71%);
+  --ring: hsl(163, 50%, 60%);
+
+  /* Custom ClearSpace colors - Dark Mode */
+  --sage: hsl(163, 40%, 55%);
+  --sage-light: hsl(163, 35%, 30%);
+  --sage-dark: hsl(163, 45%, 45%);
+  --sky-custom: hsl(195, 80%, 60%);
+  --sky-light: hsl(207, 40%, 50%);
+  --pink-soft: hsl(326, 60%, 65%);
+  --lavender: hsl(280, 70%, 70%);
+  --mint: hsl(163, 60%, 65%);
+  --warm-white: hsl(216, 20%, 12%);
+  --light-gray: hsl(216, 20%, 18%);
+  --soft-charcoal: hsl(213, 31%, 85%);
 }
 
 @layer base {
@@ -66,7 +79,8 @@
   }
 
   body {
-    @apply font-sans antialiased min-h-screen text-soft-charcoal;
+    @apply font-sans antialiased min-h-screen;
+    color: var(--soft-charcoal);
     background: linear-gradient(135deg, var(--warm-white) 0%, var(--light-gray) 50%, var(--sage-light) 100%);
   }
 }

@@ -106,26 +106,26 @@ const BalancePage = () => {
       <div className="absolute top-64 right-16 w-10 h-10 bg-emerald-300/25 rounded-full animate-float pointer-events-none" style={{animationDelay: '4.5s'}}></div>
       <div className="absolute bottom-8 left-16 w-14 h-14 bg-amber-300/30 rounded-full animate-float pointer-events-none" style={{animationDelay: '2.8s'}}></div>
       <div className="text-center mb-12">
-        <h1 className="text-3xl md:text-4xl font-bold text-soft-charcoal mb-4">Life Balance Tracker</h1>
-        <p className="text-lg text-soft-charcoal/80">Visually track how you're balancing all areas of your life</p>
+        <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Life Balance Tracker</h1>
+        <p className="text-lg text-muted-foreground">Visually track how you're balancing all areas of your life</p>
       </div>
 
       {/* Balance Wheel */}
-      <Card className="bg-warm-white rounded-3xl shadow-sm border border-sage/10 mb-8">
+      <Card className="bg-card rounded-3xl shadow-sm border border-border mb-8">
         <CardContent className="p-8">
-          <h2 className="text-xl font-semibold text-soft-charcoal mb-6 text-center">Your Life Balance Wheel</h2>
+          <h2 className="text-xl font-semibold text-foreground mb-6 text-center">Your Life Balance Wheel</h2>
           <div className="flex justify-center mb-8">
             <div className="relative w-80 h-80">
-              <div className="w-full h-full bg-gradient-to-br from-sage/10 to-mint/10 rounded-full border-4 border-sage/20 flex items-center justify-center">
+              <div className="w-full h-full bg-gradient-to-br from-sage/10 to-mint/10 dark:from-sage/20 dark:to-mint/20 rounded-full border-4 border-sage/20 dark:border-sage/40 flex items-center justify-center">
                 <div className="text-center">
                   <div className="text-3xl mb-2">⚖️</div>
-                  <div className="text-lg font-semibold text-soft-charcoal">Balance Score</div>
+                  <div className="text-lg font-semibold text-foreground">Balance Score</div>
                   <div className="text-2xl font-bold text-sage">{balanceScore.overallScore}/10</div>
                 </div>
               </div>
             </div>
           </div>
-          <p className="text-center text-soft-charcoal/80">
+          <p className="text-center text-muted-foreground">
             {balanceScore.overallScore >= 7 ? "Your overall balance is excellent! Keep up the great work." :
              balanceScore.overallScore >= 5 ? "Your balance is developing well. Small adjustments can make a big difference." :
              "Focus on one area at a time. Every small step toward balance matters."}
@@ -138,24 +138,24 @@ const BalancePage = () => {
         {categories.map((category) => {
           const IconComponent = category.icon;
           return (
-            <Card key={category.id} className="bg-warm-white rounded-2xl shadow-sm border border-sage/10">
+            <Card key={category.id} className="bg-card rounded-2xl shadow-sm border border-border">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center space-x-3">
                     <div className={`w-10 h-10 bg-gradient-to-br ${category.color} rounded-2xl flex items-center justify-center`}>
                       <IconComponent className="w-5 h-5 text-white" />
                     </div>
-                    <h3 className="font-semibold text-soft-charcoal">{category.name}</h3>
+                    <h3 className="font-semibold text-foreground">{category.name}</h3>
                   </div>
-                  <div className="text-sm font-medium text-soft-charcoal">{category.score}/10</div>
+                  <div className="text-sm font-medium text-foreground">{category.score}/10</div>
                 </div>
-                <div className="w-full bg-sage/20 rounded-full h-2 mb-4">
+                <div className="w-full bg-sage/20 dark:bg-sage/30 rounded-full h-2 mb-4">
                   <div 
                     className={`bg-gradient-to-r ${category.color} h-2 rounded-full`}
                     style={{ width: `${category.score * 10}%` }}
                   ></div>
                 </div>
-                <p className="text-sm text-soft-charcoal/80">{category.description}</p>
+                <p className="text-sm text-muted-foreground">{category.description}</p>
               </CardContent>
             </Card>
           );
